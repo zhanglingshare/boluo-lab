@@ -742,6 +742,23 @@ h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
   .pmet-n{font-size:38px}
 }
 
+
+.pool-hero{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin:0 14px 10px;padding:14px 18px;border:1px solid rgba(251,191,36,.26);border-left:3px solid rgba(251,191,36,.75);border-radius:0 12px 12px 0;background:linear-gradient(110deg,rgba(50,38,10,.30),rgba(9,16,25,.92) 45%,rgba(7,11,17,.96))}
+.pool-hero .ph-num small{display:block;font-size:9px;letter-spacing:.14em;color:#8ba3bd;margin-bottom:2px}
+.pool-hero .ph-num b{font-family:var(--num);font-size:46px;font-weight:900;line-height:1.05;color:#fbbf24}
+.pool-hero .ph-num b.neg{color:#f87171}
+.pool-hero .ph-num b.zero{color:#7dd3fc}
+.pool-hero .ph-num span{font-size:10px;color:#5d7a96;margin-left:4px}
+.pool-hero .ph-copy{min-width:0}
+.pool-hero .ph-kicker{font-size:9px;letter-spacing:.16em;color:#fbbf24;font-weight:800;margin-bottom:5px}
+.pool-hero .ph-line{font-size:13px;line-height:1.75;color:#dbe7f3;font-weight:600}
+.pool-hero .ph-line b{color:#fff}
+.ph-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ph-chip{display:inline-flex;align-items:baseline;gap:4px;padding:3px 8px;border:1px solid rgba(120,190,235,.16);border-radius:6px;background:rgba(8,16,26,.55);font-size:9px;color:#8ba3bd}
+.ph-chip b{font-family:var(--num);font-size:13px;color:#bfe9ff;font-weight:800}
+.ph-chip.hot b{color:#ff9b9b}
+@media(max-width:560px){.pool-hero{grid-template-columns:1fr;gap:8px;padding:12px 14px}.pool-hero .ph-num b{font-size:38px}.pool-hero .ph-line{font-size:11.5px}}
+
 .pool-mode{margin:8px 14px 12px;padding:8px 11px;border-left:2px solid rgba(251,191,36,.55);background:rgba(50,38,10,.28);border-radius:0 8px 8px 0;font-size:10.5px;line-height:1.7;color:#c9b98d}
 .pool-week{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 14px 10px}
 .pool-week .pw{border:1px solid rgba(120,190,235,.18);border-radius:9px;padding:7px 10px;background:linear-gradient(170deg,rgba(13,21,32,.88),rgba(7,11,17,.94))}
@@ -937,34 +954,36 @@ h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
 <div style="padding:0 14px">
 <div class="h3">入池：正式签约；出池：实际投产。竣工未投产仍留在池内，<b>投产即出池，不等年底</b>。</div>
 </div>
-<div class="cards4" id="poolKpi"></div>
-<div class="pool-week" id="poolWeek"></div>
+<div class="pool-hero" id="poolHero"></div>
 <div class="pool-mode" id="poolMode">演示台账：178 宗按 2025 公开总量校准，项目代码匿名；导入 CSV 后替换为真实台账。</div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06D</span> · 本周存量账 · 期初 + 新签 − 出池 = 期末</div>
-<div id="poolEq"></div>
-<div class="pool-note" id="poolEqNote">示例周：期初 175 + 新签 4 − 出池 1 = 期末 178。真实周更按 CSV 台账计算。</div>
-</div></div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06E</span> · 2025 落地→供地→动工→投产</div><svg viewBox="0 0 640 198" id="figPoolFunnel"><rect x="150" y="38" width="402" height="19" rx="9" fill="rgba(120,190,235,.05)"/><rect x="150" y="38" width="402" height="19" rx="9" fill="#fbbf24" opacity=".72" data-bar="1"/><text x="138" y="52" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">落地</text><text x="561" y="52" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="900">231</text><rect x="150" y="72" width="402" height="19" rx="9" fill="rgba(120,190,235,.05)"/><rect x="150" y="72" width="101" height="19" rx="9" fill="#38bdf8" opacity=".72" data-bar="1"/><text x="138" y="86" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">供地</text><text x="260" y="86" font-size="12" fill="#38bdf8" text-anchor="start" font-weight="900">58</text><text x="552" y="86" font-size="9" fill="#ff9b9b" text-anchor="end" font-weight="700">−74.9%</text><rect x="150" y="106" width="402" height="19" rx="9" fill="rgba(120,190,235,.05)"/><rect x="150" y="106" width="89" height="19" rx="9" fill="#22d3ee" opacity=".72" data-bar="1"/><text x="138" y="120" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">新动工</text><text x="248" y="120" font-size="12" fill="#22d3ee" text-anchor="start" font-weight="900">51</text><text x="552" y="120" font-size="9" fill="#ff9b9b" text-anchor="end" font-weight="700">−12.1%</text><rect x="150" y="140" width="402" height="19" rx="9" fill="rgba(120,190,235,.05)"/><rect x="150" y="140" width="92" height="19" rx="9" fill="#34d399" opacity=".72" data-bar="1"/><text x="138" y="154" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">新投产</text><text x="251" y="154" font-size="12" fill="#34d399" text-anchor="start" font-weight="900">53</text><text x="552" y="154" font-size="9" fill="#8ba3bd" text-anchor="end" font-weight="700">+3.9% 跨年</text><text x="150" y="186" font-size="9" fill="#5d7a96" text-anchor="start" font-weight="500">同期不同批：投产 53 宗含往年动工项目，不能拿 231 逐级相减。</text></svg></div><div class="mini">231 宗落地、58 宗供地、51 宗新动工、53 宗新投产；<b>堵点在供地，不是签约</b>。不是同一批项目，不能逐级相减。</div></div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06F</span> · 阶段流转 · <span id="poolFlowCap">178 宗在池</span></div>
-<div id="poolFlowChart"></div>
-<div class="pool-note" id="poolFlowNote">签约未供地 120 宗，占池内 67%；池子大不代表后劲足，先看供地。</div></div></div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06I</span> · 周度流入流出 · <span id="poolWeekCap">近 8 周</span></div>
-<div id="poolWeekChart"></div>
-<div class="pool-note" id="poolWeekNote">看蓄水还是出水：新签、转建设、转试产、投产四组柱，叠加池内存量线。</div></div></div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06G</span> · 阶段×账龄停留 · <span id="poolDwellCap">28 宗超过 12 个月</span></div>
-<div id="poolDwellChart"></div>
-<div class="pool-note" id="poolDwellNote">行是阶段、列是账龄；颜色越亮，堆积越重。长龄未投产要单独盯。</div></div></div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06J</span> · 未来 12 个月预计投产 · <span id="poolFutureCap">按月排开</span></div>
-<div id="poolFutureChart"></div>
-<div class="pool-note" id="poolFutureNote">按预计投产月份统计；没有填预计投产月份的项目，不计入。</div></div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06A</span> · 池量水位 · 存量 + 本周瀑布 <span id="poolMainCap">12 周 · 157 → 178</span></div>
+<div id="poolMainChart"></div>
+<div class="pool-note" id="poolMainNote">近 12 周看蓄水趋势，本周拆成期初、新签、投产、退出、期末五步。</div></div></div>
 <div class="pool-two">
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06K</span> · 按产业 · <span id="poolIndCap">5 个产业</span></div>
-<div id="poolIndChart"></div>
-<div class="pool-note" id="poolIndNote">按产业×阶段堆叠，看谁签得快、转得慢。</div></div></div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06L</span> · 按镇街 · <span id="poolTownCap">Top 8</span></div>
-<div id="poolTownChart"></div>
-<div class="pool-note" id="poolTownNote">按镇街×阶段堆叠，看谁招商多、兑现少。</div></div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06B</span> · 阶段迁移矩阵 · <span id="poolFlowCap">5 阶段 · 本周迁移</span></div>
+<div id="poolFlowChart"></div>
+<div class="pool-note" id="poolFlowNote">行是上周、列是本周；对角线是留在原阶段，右上为前移，左下为回退。</div></div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06C</span> · 签约队列存活 · <span id="poolCohortCap">5 个批次</span></div>
+<div id="poolCohortChart"></div>
+<div class="pool-note" id="poolCohortNote">剩余率越高，越可能卡在池里；老批次往下掉，才说明在出池。</div></div></div>
 </div>
+<div class="pool-two">
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06D</span> · 未来 12 个月投产偏差 · <span id="poolFutureCap">计划 153 宗</span></div>
+<div id="poolFutureChart"></div>
+<div class="pool-note" id="poolFutureNote">实心是本周计划、虚线是上周计划；红为后移、绿为前移。</div></div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06E</span> · 阶段×账龄停留 · <span id="poolDwellCap">28 宗超过 12 个月</span></div>
+<div id="poolDwellChart"></div>
+<div class="pool-note" id="poolDwellNote">行是阶段、列是账龄；颜色越亮，堆积越重。</div></div></div>
+</div>
+<div class="pool-two">
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06F</span> · 产业份额变化 · <span id="poolIndCap">5 个产业</span></div>
+<div id="poolIndChart"></div>
+<div class="pool-note" id="poolIndNote">横条为本周份额相对上周的变化；右侧数字为宗数变化。</div></div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06G</span> · 镇街份额变化 · <span id="poolTownCap">Top 8</span></div>
+<div id="poolTownChart"></div>
+<div class="pool-note" id="poolTownNote">取池内项目数前 8；横条看份额变化，不只看总量。</div></div></div>
+</div>
+<div class="mini" style="margin:2px 14px 10px;color:#8ba3bd;font-size:10.5px">2025 年度底盘：落地 231 宗、供地 58 宗、新动工 51 宗、新投产 53 宗；堵点在供地，不在签约。</div>
 <div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06H</span> · <span id="poolTableTitle">长龄未投产 · 演示台账 Top 8</span></div>
 <div id="poolTable"></div>
 <div class="pool-note">项目代码匿名；真实项目名、投资额、责任镇街通过 CSV 导入后显示。排序：池龄从长到短。</div>
@@ -1567,16 +1586,27 @@ function applyData(obj,src){
     return arr;
   })();
   var DEMO_HISTORY=(function(){
-    var nw=[2,3,4,2,5,3,4,4], bd=[1,2,2,1,3,2,1,2], tr=[0,1,1,0,1,1,1,1], pr=[1,1,2,0,1,1,1,1];
-    var labels=[], stock=[], cur=159;
-    for(var i=0;i<8;i++){
-      var d=new Date(Date.now()-(7-i)*7*86400000);
+    var nw=[1,2,3,2,4,3,3,4,2,3,3,4], pr=[1,1,1,1,1,1,1,1,2,1,1,1];
+    var labels=[], stock=[], cur=157;
+    for(var i=0;i<12;i++){
+      var d=new Date(Date.now()-(12-i)*7*86400000);
       labels.push((d.getMonth()+1)+'/'+d.getDate());
       cur+=nw[i]-pr[i]; stock.push(cur);
     }
-    return {labels:labels,new:nw,build:bd,trial:tr,produce:pr,stock:stock};
+    return {labels:labels,new:nw,produce:pr,exit:[0,0,0,0,0,0,0,0,0,0,0,0],stock:stock};
   })();
-  var DEMO_DELTA={new:4,out:1,delay:2,exit:0,net:3,inv:15.2};
+  var DEMO_DELTA={new:4,produce:1,exit:0,out:1,delay:3,pulled:3,net:3,inv:15.2,first:0};
+  var DEMO_MOVES={m:[[118,2,2,0,0],[0,25,2,0,0],[0,0,6,6,0],[0,0,0,9,1],[0,0,0,0,3]],add:[2,1,1,0,0],out:[0,0,0,0,1]};
+  var DEMO_FUTURE_PREV=[13,12,13,14,13,13,12,13,14,12,12,12];
+  var DEMO_PREV_IND={'电子信息':38,'智能装备':35,'现代食品':33,'新材料':32,'新能源':37};
+  var DEMO_PREV_TOWN={'罗阳':14,'龙溪':13,'石湾':10,'园洲':11,'湖镇':12,'长宁':10,'泰美':11,'龙华':11};
+  var DEMO_COHORTS=[
+    {k:'2024 签约',c:'#fbbf24',start:46,endN:12,pts:[[0,100],[3,94],[6,81],[9,65],[12,52],[18,38],[24,26]]},
+    {k:'2025 上半年',c:'#38bdf8',start:34,endN:16,pts:[[0,100],[3,94],[6,82],[9,71],[12,59],[18,47]]},
+    {k:'2025 下半年',c:'#22d3ee',start:40,endN:24,pts:[[0,100],[3,93],[6,83],[9,70],[12,60]]},
+    {k:'2026 上半年',c:'#a78bfa',start:56,endN:48,pts:[[0,100],[3,93],[6,86]]},
+    {k:'2026 下半年',c:'#34d399',start:85,endN:78,pts:[[0,100],[3,95],[5,92]]}
+  ];
   var POOL=POOL_DEMO.slice();
   var POOL_MODE='demo';
   window.POOL=POOL;
@@ -1622,66 +1652,153 @@ function applyData(obj,src){
     var snaps=loadSnaps();
     snaps.push({ts:Date.now(),count:POOL.length,inv:POOL.reduce(function(a,p){return a+(p.invest||0);},0),
       projects:POOL.map(function(p){return {code:p.code,stage:p.stage,flow:p.flow,signed:p.signed,age:p.age,
-        invest:p.invest,output:p.output,industry:p.industry,owner:p.owner,prodMonth:p.prodMonth};})});
+        invest:p.invest,output:p.output,industry:p.industry,owner:p.owner,prodMonth:p.prodMonth,chg:p.chg||''};})});
     if(snaps.length>12)snaps=snaps.slice(-12);
     try{localStorage.setItem('boluoPoolSnaps_v1',JSON.stringify(snaps));}catch(e){}
   }
+  function goneKind(p){return /退出/.test(p.chg||'')?'exit':'produce';}
   function buildHistory(){
     if(POOL_MODE==='demo')return DEMO_HISTORY;
     var snaps=loadSnaps();
-    if(snaps.length<1)return {labels:['本周'],new:[0],build:[0],trial:[0],produce:[0],stock:[POOL.length]};
-    var labels=[],nw=[],bd=[],tr=[],pr=[],stock=[];
+    if(snaps.length<1)return {labels:['本周'],new:[0],produce:[0],exit:[0],stock:[POOL.length]};
+    var labels=[],nw=[],pr=[],ex=[],stock=[];
     for(var i=0;i<snaps.length;i++){
       var d=new Date(snaps[i].ts), s=snaps[i];
-      labels.push((d.getMonth()+1)+'/'+d.getDate()); stock.push(s.count);
-      if(i===0){nw.push(0);bd.push(0);tr.push(0);pr.push(0);continue;}
-      var prev=snaps[i-1], curr=s;
-      var pm={}, cm={};
+      labels.push((d.getMonth()+1)+'/'+d.getDate()); stock.push(s.count||0);
+      if(i===0){nw.push(0);pr.push(0);ex.push(0);continue;}
+      var prev=snaps[i-1], curr=s, pm={}, cm={};
       (prev.projects||[]).forEach(function(p){pm[p.code]=p;});
       (curr.projects||[]).forEach(function(p){cm[p.code]=p;});
       nw.push((curr.projects||[]).filter(function(p){return !pm[p.code];}).length);
-      pr.push((prev.projects||[]).filter(function(p){return !cm[p.code];}).length);
-      bd.push((curr.projects||[]).filter(function(p){return pm[p.code]&&p.flow>=2&&pm[p.code].flow<2;}).length);
-      tr.push((curr.projects||[]).filter(function(p){return pm[p.code]&&p.flow>=4&&pm[p.code].flow<4;}).length);
+      var pn=0, en=0;
+      (prev.projects||[]).forEach(function(p){
+        if(!cm[p.code]){if(goneKind(p)==='exit')en++;else pn++;}
+      });
+      pr.push(pn); ex.push(en);
     }
-    return {labels:labels,new:nw,build:bd,trial:tr,produce:pr,stock:stock};
+    return {labels:labels,new:nw,produce:pr,exit:ex,stock:stock};
   }
   function getDelta(){
     if(POOL_MODE==='demo')return DEMO_DELTA;
     var snaps=loadSnaps();
-    if(snaps.length<2)return {new:0,out:0,delay:0,exit:0,net:0,inv:0,first:1};
+    if(snaps.length<2)return {new:0,produce:0,exit:0,out:0,delay:0,pulled:0,net:0,inv:0,first:1};
     var a=snaps[snaps.length-2], b=snaps[snaps.length-1];
     var am={}, bm={}; (a.projects||[]).forEach(function(p){am[p.code]=p;}); (b.projects||[]).forEach(function(p){bm[p.code]=p;});
     var newN=(b.projects||[]).filter(function(p){return !am[p.code];}).length;
-    var outN=(a.projects||[]).filter(function(p){return !bm[p.code];}).length;
-    var delay=(b.projects||[]).filter(function(p){return p.age>=12&& (p.flow||0)<3;}).length;
-    return {new:newN,out:outN,delay:delay,exit:0,net:b.count-a.count,inv:(b.inv||0)-(a.inv||0)};
+    var pn=0, en=0;
+    (a.projects||[]).forEach(function(p){if(!bm[p.code]){if(goneKind(p)==='exit')en++;else pn++;}});
+    var delay=0,pulled=0;
+    (b.projects||[]).forEach(function(p){
+      var q=am[p.code]; if(!q||!q.prodMonth||!p.prodMonth)return;
+      if(p.prodMonth>q.prodMonth)delay++; else if(p.prodMonth<q.prodMonth)pulled++;
+    });
+    return {new:newN,produce:pn,exit:en,out:pn+en,delay:delay,pulled:pulled,net:b.count-a.count,inv:(b.inv||0)-(a.inv||0),first:0};
+  }
+  function zeroMoves(){var m=[];for(var i=0;i<5;i++){m.push([0,0,0,0,0]);}return {m:m,add:[0,0,0,0,0],out:[0,0,0,0,0]};}
+  function getMoves(){
+    if(POOL_MODE==='demo')return DEMO_MOVES;
+    var snaps=loadSnaps(); var z=zeroMoves();
+    if(snaps.length<2)return z;
+    var a=snaps[snaps.length-2], b=snaps[snaps.length-1];
+    var am={}, bm={}; (a.projects||[]).forEach(function(p){am[p.code]=p;}); (b.projects||[]).forEach(function(p){bm[p.code]=p;});
+    (b.projects||[]).forEach(function(p){
+      var q=am[p.code];
+      if(!q){z.add[p.flow||0]++;}
+      else{z.m[q.flow||0][p.flow||0]++;}
+    });
+    (a.projects||[]).forEach(function(p){if(!bm[p.code])z.out[p.flow||0]++;});
+    return z;
+  }
+  function futurePrevCounts(s){
+    if(POOL_MODE==='demo')return DEMO_FUTURE_PREV;
+    var snaps=loadSnaps(); if(snaps.length<2)return null;
+    var a=snaps[snaps.length-2], res=[]; for(var i=0;i<12;i++)res.push(0);
+    (a.projects||[]).forEach(function(p){var mi=s.months.indexOf(p.prodMonth||''); if(mi>=0)res[mi]++;});
+    return res;
+  }
+  function getPrevStruct(type){
+    if(POOL_MODE==='demo')return type==='ind'?DEMO_PREV_IND:DEMO_PREV_TOWN;
+    var snaps=loadSnaps(); if(snaps.length<2)return null;
+    var prev=snaps[snaps.length-2], res={};
+    (prev.projects||[]).forEach(function(p){
+      var k=type==='ind'?(p.industry||'未分类'):(p.owner||'—');
+      res[k]=(res[k]||0)+1;
+    });
+    return res;
   }
   function sgn(n){return n>0?'+'+n:String(n);}
-  function kpiHtml(s,d){
-    var inv=s.inv.toFixed(1), out=s.output.toFixed(1), med=s.median.toFixed(1);
+  function heroHtml(s,d){
     var demo=POOL_MODE==='demo';
-    return '<div class="c4 warn"><div class="t">池内</div><b>'+s.count+' 宗</b><br><span style="color:#8ba3bd">'+(demo?'C 推算：2025 落地 231 − 新投产 53':'导入台账 · 本地解析')+'</span></div>'+
-      '<div class="c4 prog"><div class="t">计划投资</div><b>'+inv+' 亿</b><br><span style="color:#8ba3bd">'+(demo?'本周 +'+d.inv.toFixed(1)+' 亿':'导入计划投资合计')+'</span></div>'+
-      '<div class="c4 ask"><div class="t">预计年产值</div><b>'+out+' 亿</b><br><span style="color:#8ba3bd">'+(demo?'按投资×1.25 测算':'来自导入 CSV / 按投资测算')+'</span></div>'+
-      '<div class="c4 op"><div class="t">中位停留</div><b>'+med+' 个月</b><br><span style="color:#8ba3bd">'+(demo?'D 演示台账；':'导入台账；')+s.over12+' 宗超过 12 个月</span></div>';
+    var cls=d.net>0?'':(d.net<0?' neg':' zero');
+    var kicker=d.first?'WEEKLY PULSE · 首周基线':(demo?'WEEKLY PULSE · 演示周':'WEEKLY PULSE · 本周');
+    var line;
+    if(d.first)line='首周基线：池内 <b>'+s.count+' 宗</b>。下周再导入一次，才看得到新签、出池和净变化。';
+    else if(demo)line='新签 <b>'+d.new+'</b> 宗、投产 <b>'+d.produce+'</b> 宗、退出 <b>'+d.exit+'</b> 宗；<b>'+d.delay+'</b> 宗预计投产月份后移。净增 <b>'+d.net+'</b> 宗，池子还在蓄水。';
+    else line='新签 <b>'+d.new+'</b> 宗、出池 <b>'+d.out+'</b> 宗（投产 '+d.produce+' / 退出 '+d.exit+'）；<b>'+d.delay+'</b> 宗预计投产月份后移。净变化 <b>'+sgn(d.net)+'</b> 宗。';
+    return '<div class="ph-num"><small>本周净变化</small><b class="'+cls+'">'+sgn(d.net)+'</b><span>宗</span></div>'+
+      '<div class="ph-copy"><div class="ph-kicker">'+kicker+'</div><div class="ph-line">'+line+'</div><div class="ph-chips">'+
+      '<span class="ph-chip">池内<b>'+s.count+'</b>宗</span>'+
+      '<span class="ph-chip">计划投资<b>'+s.inv.toFixed(1)+'</b>亿</span>'+
+      '<span class="ph-chip">年产值<b>'+s.output.toFixed(1)+'</b>亿</span>'+
+      '<span class="ph-chip">中位停留<b>'+s.median.toFixed(1)+'</b>月</span>'+
+      '<span class="ph-chip hot">12月+<b>'+s.over12+'</b>宗</span></div></div>';
   }
-  function weekHtml(d){
-    var tag=d.first?'首周基线':'本周变化';
-    return '<div class="pw in"><small>'+tag+' · 新签</small><b>'+sgn(d.new)+'</b><span>宗</span></div>'+
-      '<div class="pw out"><small>出池（投产/退出）</small><b>'+sgn(-d.out)+'</b><span>宗</span></div>'+
-      '<div class="pw warn"><small>延期 / 退出</small><b>'+d.delay+' / '+d.exit+'</b><span>宗</span></div>'+
-      '<div class="pw net"><small>净变化</small><b>'+sgn(d.net)+'</b><span>宗</span></div>';
-  }
-  function eqHtml(s,d){
-    var wkNew=d.new, wkOut=d.out;
-    var open=s.count-wkNew+wkOut, close=open+wkNew-wkOut;
-    return '<div class="pool-eq">'+
-      '<div class="pe"><small>期初池</small><b>'+open+'</b><em>宗</em></div><div class="ope">+</div>'+
-      '<div class="pe in"><small>本周新签</small><b>'+wkNew+'</b><em>宗</em></div><div class="ope">−</div>'+
-      '<div class="pe drop"><small>本周出池</small><b>'+wkOut+'</b><em>宗</em></div><div class="ope">=</div>'+
-      '<div class="pe out"><small>期末池</small><b>'+close+'</b><em>宗 · 净增 '+(wkNew-wkOut)+'</em></div>'+
-      '</div>';
+  function mainSvg(s,d,h){
+    var n=h.labels.length, stocks=h.stock.slice();
+    if(!stocks.length)stocks=[s.count];
+    var W=680,H=352,o='';
+    var px0=76,px1=610,ptop=52,pbot=148;
+    var smin=Math.min.apply(null,stocks),smax=Math.max.apply(null,stocks);
+    if(smin===smax){smin-=1;smax+=1;}
+    function py(v){return pbot-(v-smin)/(smax-smin||1)*(pbot-ptop);}
+    o+=svgT(px0,24,n+' 周存量（宗）',9,'#8ba3bd','start',600);
+    o+=svgT(px1,24,'起 '+stocks[0]+' → 今 '+stocks[n-1],9,'#7dd3fc','end',800);
+    var ticks=(smax-smin>=3)?[smax,(smax+smin)/2,smin]:[smax,smin];
+    ticks.forEach(function(v){
+      var y=py(v);
+      o+='<line x1="'+px0+'" y1="'+y+'" x2="'+px1+'" y2="'+y+'" stroke="#2a4258" stroke-width="1" stroke-dasharray="4 5" opacity=".55"/>';
+      o+=svgT(px0-8,y+3,String(Math.round(v)),8,'#5d7a96','end',600);
+    });
+    var pts=[];
+    for(var i=0;i<n;i++){var x=px0+(px1-px0)*(n===1?0.5:i/(n-1));pts.push(x+','+py(stocks[i]));}
+    o+='<polygon points="'+pts.join(' ')+' '+px1+','+pbot+' '+px0+','+pbot+'" fill="#38bdf8" opacity=".08"/>';
+    o+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#7dd3fc" stroke-width="2.2" opacity=".92"/>';
+    for(var i=0;i<n;i++){
+      var x=px0+(px1-px0)*(n===1?0.5:i/(n-1)), y=py(stocks[i]);
+      o+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===n-1?4.5:2.1)+'" fill="'+(i===n-1?'#fbbf24':'#7dd3fc')+'" stroke="'+(i===n-1?'#fbbf24':'none')+'" stroke-width="1.2"/>';
+      if(i===n-1)o+=svgT(x+9,y+4,String(stocks[i]),10,'#fbbf24','start',900);
+    }
+    for(var i=0;i<n;i+=3){
+      var x=px0+(px1-px0)*(n===1?0.5:i/(n-1));
+      o+=svgT(x,pbot+15,h.labels[i],8,'#5d7a96','middle',600);
+    }
+    if(n>1)o+=svgT(px1,pbot+15,h.labels[n-1],8,'#7dd3fc','end',800);
+
+    var open=stocks[n-1]-d.net, a1=open+d.new, a2=a1-d.produce, a3=a2-d.exit, close=a3;
+    var bmin=Math.min(open,a1,a2,a3,close)-1, bmax=Math.max(open,a1,a2,a3,close)+1;
+    var base=306,btop=206;
+    function wy(v){return base-(v-bmin)/(bmax-bmin||1)*(base-btop);}
+    o+=svgT(76,190,'本周瀑布：期初 → 新签 → 投产 → 退出 → 期末',9,'#8ba3bd','start',600);
+    o+='<line x1="76" y1="'+base+'" x2="610" y2="'+base+'" stroke="#2a4258" stroke-width="1" opacity=".7"/>';
+    var wx=[88,198,308,418,528], bw=46;
+    var vals=[open,a1,a2,a3,close], caps=['期初','新签','投产','退出','期末'];
+    var colors=['#7dd3fc','#fbbf24','#f87171','#f87171','#34d399'];
+    var labels=[String(open),sgn(d.new),'-'+d.produce,'-'+d.exit,String(close)];
+    for(var i=0;i<5;i++){
+      var x=wx[i], y=wy(vals[i]);
+      if(i===0||i===4){
+        o+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+(base-y)+'" rx="3" fill="'+colors[i]+'" opacity=".16"/>';
+        o+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+bw)+'" y2="'+y+'" stroke="'+colors[i]+'" stroke-width="2"/>';
+      }else{
+        var y0=wy(vals[i-1]), yy=Math.min(y0,y), hh=Math.max(2,Math.abs(y0-y));
+        o+='<rect x="'+x+'" y="'+yy+'" width="'+bw+'" height="'+hh+'" rx="3" fill="'+colors[i]+'" opacity=".50"/>';
+      }
+      o+=svgT(x+bw/2,y-8,labels[i],12,colors[i],'middle',900);
+      o+=svgT(x+bw/2,base+18,caps[i],8.5,'#8ba3bd','middle',600);
+      if(i<4)o+='<line x1="'+(x+bw)+'" y1="'+wy(vals[i])+'" x2="'+(wx[i+1])+'" y2="'+wy(vals[i])+'" stroke="#5d7a96" stroke-width="1" stroke-dasharray="4 4" opacity=".55"/>';
+    }
+    o+=svgT(610,base+34,'净 '+sgn(d.net)+' 宗 · 期初 '+open+' + 新签 '+d.new+' − 投产 '+d.produce+' − 退出 '+d.exit+' = '+close,9,'#dbe7f3','end',700);
+    return '<svg viewBox="0 0 680 352" id="figPoolMain">'+o+'</svg>';
   }
   function svgT(x,y,t,size,fill,anchor,weight){
     return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" text-anchor="'+(anchor||'start')+'" font-weight="'+(weight||600)+'">'+t+'</text>';
@@ -1714,46 +1831,84 @@ function applyData(obj,src){
     o+=svgT(xb+6,28,'12 个月',9,'#fbbf24','start',800);
     return '<svg viewBox="0 0 640 198" id="figPoolAge">'+o+'</svg>';
   }
-  function flowSvg(s,d){
-    var max=Math.max.apply(null,s.flow.concat([1])), o='';
+  function migSvg(s,mv){
+    var W=640,H=252,o='';
+    var x0=160,y0=52,cw=76,ch=31;
+    var short=['未供地','未动工','开工','安装','试产'];
+    o+=svgT(x0-12,y0-18,'上周 ＼ 本周',9,'#5d7a96','start',600);
+    for(var j=0;j<5;j++)o+=svgT(x0+j*cw+cw/2,y0-8,short[j],9,'#8ba3bd','middle',700);
     for(var i=0;i<5;i++){
-      var y=54+i*34, ww=s.flow[i]/max*380;
-      o+='<rect x="150" y="'+(y-10)+'" width="'+ww+'" height="19" rx="9" fill="'+FLOW_COLORS[i]+'" opacity=".72"/>';
-      o+=svgT(138,y+4,FLOW_NAMES[i],10,'#bfe9ff','end',600);
-      o+=svgT(150+ww+9,y+4,s.flow[i]+' 宗 · '+Math.round(s.flow[i]/(s.count||1)*100)+'%',9.5,FLOW_COLORS[i],'start',800);
-    }
-    o+='<line x1="150" y1="38" x2="530" y2="38" stroke="#3b556d" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>';
-    o+=svgT(150,26,'在池 '+s.count+' 宗：签约→供地→开工→设备/竣工→试产；投产即出池',9,'#8ba3bd','start',600);
-    o+=svgT(540,224,'本周出池 '+d.out+' 宗',9,'#34d399','start',800);
-    return '<svg viewBox="0 0 640 238" id="figPoolFlow">'+o+'</svg>';
-  }
-  function weekSvg(h){
-    var n=h.labels.length, o='', x0=140, plotW=440, gap=plotW/n, base=210, top=58;
-    var all=h.new.concat(h.build,h.trial,h.produce), mx=Math.max.apply(null,all.concat([1]));
-    var smin=Math.min.apply(null,h.stock), smax=Math.max.apply(null,h.stock), sr=(smax-smin)||1;
-    var series=[{a:h.new,c:'#fbbf24',n:'新签'},{a:h.build,c:'#38bdf8',n:'转建设'},{a:h.trial,c:'#a78bfa',n:'转试产'},{a:h.produce,c:'#34d399',n:'投产'}];
-    o+=svgT(x0,24,'柱：周流量 · 线：池内存量',9,'#8ba3bd','start',600);
-    var lx=x0;
-    series.forEach(function(s){o+='<rect x="'+lx+'" y="32" width="7" height="7" fill="'+s.c+'"/><text x="'+(lx+11)+'" y="40" font-size="9" fill="#8ba3bd">'+s.n+'</text>';lx+=82;});
-    for(var i=0;i<n;i++){
-      var x=x0+i*gap;
-      for(var j=0;j<4;j++){
-        var v=series[j].a[i], hh=v/mx*(base-top);
-        o+='<rect x="'+(x+j*(gap/6))+'" y="'+(base-hh)+'" width="'+Math.max(4,gap/9)+'" height="'+hh+'" rx="2" fill="'+series[j].c+'" opacity=".72"/>';
-        if(v)o+=svgT(x+j*(gap/6)+gap/18,base-hh-5,String(v),8,series[j].c,'middle',800);
+      o+=svgT(x0-10,y0+i*ch+ch/2+4,FLOW_NAMES[i],9.5,'#bfe9ff','end',600);
+      for(var j=0;j<5;j++){
+        var v=mv.m[i][j]||0;
+        var col=i===j?'#38bdf8':(j>i?'#fbbf24':'#f87171');
+        var a=v?Math.min(.78,.10+v/10*.55):.05;
+        o+='<rect x="'+(x0+j*cw+2)+'" y="'+(y0+i*ch+2)+'" width="'+(cw-5)+'" height="'+(ch-5)+'" rx="4" fill="'+col+'" opacity="'+a.toFixed(2)+'"/>';
+        o+=svgT(x0+j*cw+cw/2,y0+i*ch+ch/2+4,v?String(v):'·',11,v?'#fff':'#3b556d','middle',800);
       }
-      o+=svgT(x+gap/3,base+16,h.labels[i],8.5,'#8ba3bd','middle',600);
     }
-    var pts=[];
-    for(var i=0;i<n;i++){
-      var x=x0+i*gap+gap/3, y=top+(smax-h.stock[i])/sr*130+20;
-      pts.push(x+','+y);
-      o+='<circle cx="'+x+'" cy="'+y+'" r="2.2" fill="#7dd3fc"/>';
+    var add=mv.add.reduce(function(a,b){return a+b;},0), out=mv.out.reduce(function(a,b){return a+b;},0), off=0;
+    for(var i=0;i<5;i++){for(var j=i+1;j<5;j++)off+=mv.m[i][j];}
+    o+=svgT(160,H-14,'新签 '+add+' 宗入池 · 投产出池 '+out+' 宗 · 阶段前移 '+off+' 宗',9,'#dbe7f3','start',700);
+    o+='<rect x="474" y="20" width="6" height="6" fill="#38bdf8"/><text x="484" y="26" font-size="8.5" fill="#8ba3bd">留</text>';
+    o+='<rect x="506" y="20" width="6" height="6" fill="#fbbf24"/><text x="516" y="26" font-size="8.5" fill="#8ba3bd">前移</text>';
+    o+='<rect x="548" y="20" width="6" height="6" fill="#f87171"/><text x="558" y="26" font-size="8.5" fill="#8ba3bd">回退</text>';
+    return '<svg viewBox="0 0 640 252" id="figPoolMig">'+o+'</svg>';
+  }
+  function cohortBarsSvg(){
+    var W=640,H=250,o='', groups={};
+    POOL.forEach(function(p){
+      var m=(p.signed||'').match(/(\d{4})-(\d{1,2})/);
+      if(!m)return;
+      var k=m[1]+' '+(parseInt(m[2],10)<=6?'H1':'H2');
+      groups[k]=(groups[k]||0)+1;
+    });
+    var keys=Object.keys(groups).sort();
+    if(keys.length>6)keys=keys.slice(-6);
+    if(!keys.length)return '<svg viewBox="0 0 640 250" id="figPoolCohort">'+svgT(40,110,'暂无可分组的签约日期',11,'#5d7a96','start',600)+'</svg>';
+    var max=Math.max.apply(null,keys.map(function(k){return groups[k];}).concat([1]));
+    var x0=80,base=204,top=58,gap=Math.min(76,(560-x0)/keys.length),bw=Math.min(38,gap*.56);
+    o+=svgT(x0,26,'池内按签约半年',9,'#8ba3bd','start',600);
+    for(var i=0;i<keys.length;i++){
+      var v=groups[keys[i]], hh=v/max*(base-top), x=x0+i*gap+(gap-bw)/2;
+      o+='<rect x="'+x+'" y="'+(base-hh)+'" width="'+bw+'" height="'+hh+'" rx="3" fill="#38bdf8" opacity=".72"/>';
+      o+=svgT(x+bw/2,base-hh-7,String(v),10,'#7dd3fc','middle',900);
+      o+=svgT(x+bw/2,base+16,keys[i],8,'#8ba3bd','middle',600);
     }
-    if(pts.length>1)o+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#7dd3fc" stroke-width="1.6" opacity=".8"/>';
-    o+=svgT(x0+plotW,base+34,'存量 '+h.stock[n-1]+' 宗',9,'#7dd3fc','end',800);
-    o+=svgT(x0,base+34,'周',9,'#5d7a96','start',600);
-    return '<svg viewBox="0 0 640 256" id="figPoolWeek">'+o+'</svg>';
+    return '<svg viewBox="0 0 640 250" id="figPoolCohort">'+o+'</svg>';
+  }
+  function cohortSvg(){
+    if(POOL_MODE!=='demo')return cohortBarsSvg();
+    var W=640,H=250,o='',x0=76,x1=600,y0=48,y1=196;
+    function cx(m){return x0+(m/36)*(x1-x0);}
+    function cy(p){return y1-(p/100)*(y1-y0);}
+    for(var p=0;p<=100;p+=25){
+      var y=cy(p);
+      o+='<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#2a4258" stroke-width="1" stroke-dasharray="4 5" opacity=".5"/>';
+      o+=svgT(x0-9,y+3,String(p)+'%',8,'#5d7a96','end',600);
+    }
+    [0,6,12,18,24,30,36].forEach(function(m){
+      o+=svgT(cx(m),y1+15,String(m)+' 月',8,'#5d7a96','middle',600);
+    });
+    [[12,'12 月'],[24,'24 月']].forEach(function(a){
+      var x=cx(a[0]);
+      o+='<line x1="'+x+'" y1="'+(y0-4)+'" x2="'+x+'" y2="'+y1+'" stroke="#fbbf24" stroke-width="1" stroke-dasharray="5 4" opacity=".55"/>';
+      o+=svgT(x+4,y0-6,a[1],8,'#fbbf24','start',700);
+    });
+    var short=['2024','25H1','25H2','26H1','26H2'];
+    DEMO_COHORTS.forEach(function(c,ci){
+      var pts=[];
+      c.pts.forEach(function(p){pts.push(cx(p[0])+','+cy(p[1]));});
+      o+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c.c+'" stroke-width="'+(ci===4?2.4:1.8)+'" opacity=".9"/>';
+      var last=c.pts[c.pts.length-1], lx=cx(last[0]), ly=cy(last[1]);
+      o+='<circle cx="'+lx+'" cy="'+ly+'" r="3" fill="'+c.c+'"/>';
+      var labX=lx+6, labY=ly+4, anchor='start';
+      if(ci===4){labX=lx-6;labY=ly-9;anchor='end';}
+      else if(ci===3){labX=lx+8;labY=ly+11;}
+      o+=svgT(labX,labY,c.endN+' 宗',9,c.c,anchor,800);
+      o+='<rect x="'+(x0+ci*104)+'" y="'+(H-18)+'" width="6" height="6" fill="'+c.c+'"/><text x="'+(x0+ci*104+10)+'" y="'+(H-12)+'" font-size="8.5" fill="#8ba3bd">'+short[ci]+'</text>';
+    });
+    return '<svg viewBox="0 0 640 250" id="figPoolCohort">'+o+'</svg>';
   }
   function dwellSvg(s){
     var names=['0–3','3–6','6–12','12–24','>24'], cols=['#34d399','#38bdf8','#22d3ee','#fbbf24','#f87171'];
@@ -1774,36 +1929,65 @@ function applyData(obj,src){
     o+=svgT(xb+4,26,'12 个月',9,'#fbbf24','start',800);
     return '<svg viewBox="0 0 640 238" id="figPoolDwell">'+o+'</svg>';
   }
-  function futureSvg(s){
-    var max=Math.max.apply(null,s.future.concat([1]),0), o='', x0=72, gap=45, bw=26, base=206, top=56;
-    o+=svgT(x0,26,'未来 12 个月预计投产宗数',9,'#8ba3bd','start',600);
+  function futureDeltaSvg(s,prev){
+    var W=640,H=252,o='',max=Math.max.apply(null,s.future.concat([1],prev||[]));
+    var x0=70,gap=45,bw=22,base=202,top=56;
+    o+=svgT(x0,26,'实心=本周计划 · 虚线=上周计划',9,'#8ba3bd','start',600);
     for(var i=0;i<12;i++){
-      var v=s.future[i], hh=v/max*(base-top), x=x0+i*gap;
+      var v=s.future[i], x=x0+i*gap, hh=v/max*(base-top);
+      if(prev){
+        var pv=prev[i]||0, ph=pv/max*(base-top);
+        o+='<rect x="'+(x-3)+'" y="'+(base-ph)+'" width="'+(bw+6)+'" height="'+ph+'" rx="2" fill="none" stroke="#5d7a96" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>';
+        var dv=v-pv;
+        if(dv)o+=svgT(x+bw/2,34,(dv>0?'+':'')+dv,9,dv>0?'#34d399':'#f87171','middle',800);
+      }
       o+='<rect x="'+x+'" y="'+(base-hh)+'" width="'+bw+'" height="'+hh+'" rx="3" fill="#38bdf8" opacity=".72"/>';
       if(v)o+=svgT(x+bw/2,base-hh-7,String(v),10,'#7dd3fc','middle',900);
-      o+=svgT(x+bw/2,base+15,monthLabel(s.months[i]),8.5,'#8ba3bd','middle',600);
+      o+=svgT(x+bw/2,base+16,monthLabel(s.months[i]),8.3,'#8ba3bd','middle',600);
     }
-    o+=svgT(x0+12*gap,base+34,'合计 '+s.future.reduce(function(a,b){return a+b;},0)+' 宗',9,'#7dd3fc','end',800);
-    return '<svg viewBox="0 0 640 244" id="figPoolFuture">'+o+'</svg>';
+    var sum=s.future.reduce(function(a,b){return a+b;},0);
+    o+=svgT(x0+12*gap,base+34,'合计 '+sum+' 宗',9,'#7dd3fc','end',800);
+    if(prev){
+      var neg=0,pos=0;
+      for(var i=0;i<12;i++){var d=s.future[i]-(prev[i]||0);if(d<0)neg+=d;else pos+=d;}
+      o+=svgT(x0,base+34,'计划变化：后移 '+(-neg)+' 宗 / 前移 '+pos+' 宗',9,'#8ba3bd','start',600);
+    }else o+=svgT(x0,base+34,'首周基线，下周才有偏差',9,'#8ba3bd','start',600);
+    return '<svg viewBox="0 0 640 252" id="figPoolFuture">'+o+'</svg>';
   }
-  function structSvg(s,type){
-    var rows=[], o='';
-    var H=type==='ind'?236:292;
-    if(type==='ind'){IND5.forEach(function(k){rows.push({k:k,v:s.ind[k]||[0,0,0,0]});});}
-    else{Object.keys(s.town).forEach(function(k){var v=s.town[k];rows.push({k:k,v:v,t:v.reduce(function(a,b){return a+b;},0)});});
-      rows.sort(function(a,b){return b.t-a.t;}); rows=rows.slice(0,8);}
-    var max=1; rows.forEach(function(r){var t=r.v.reduce(function(a,b){return a+b;},0);if(t>max)max=t;});
-    for(var i=0;i<rows.length;i++){
-      var y=48+i*29, x=126, total=rows[i].v.reduce(function(a,b){return a+b;},0), xx=x;
-      o+=svgT(114,y+15,rows[i].k,9.5,'#bfe9ff','end',600);
-      for(var j=0;j<4;j++){
-        var w=rows[i].v[j]/max*360;
-        o+='<rect x="'+xx+'" y="'+(y+3)+'" width="'+w+'" height="16" fill="'+STAGE_COLORS[j]+'" opacity=".68"/>';
-        xx+=w;
-      }
-      o+=svgT(x+360+8,y+15,total+' 宗',9,'#8ba3bd','start',700);
+  function structDeltaSvg(s,type,prev){
+    var rows=[],o='',H=238;
+    if(type==='ind'){
+      IND5.forEach(function(k){rows.push({k:k,v:(s.ind[k]||[0,0,0,0]).reduce(function(a,b){return a+b;},0),p:prev?(prev[k]||0):0});});
+      rows=rows.filter(function(r){return r.v>0||r.p>0;});
+    }else{
+      Object.keys(s.town).forEach(function(k){rows.push({k:k,v:s.town[k].reduce(function(a,b){return a+b;},0),p:prev?(prev[k]||0):0});});
+      rows.sort(function(a,b){return b.v-a.v;}); rows=rows.slice(0,8);
     }
-    o+=svgT(126,H-14,'■ 签约未供地  ■ 供地未动工  ■ 动工未竣工  ■ 竣工未投产',9,'#8ba3bd','start',600);
+    H=type==='ind'?Math.max(110,48+rows.length*36+34):Math.max(110,48+rows.length*29+34);
+    if(!rows.length)return '<svg viewBox="0 0 640 110" id="figPoolStruct">'+svgT(40,62,'暂无可分类项目',11,'#5d7a96','start',600)+'</svg>';
+    var prevTotal=0; if(prev)Object.keys(prev).forEach(function(k){prevTotal+=prev[k];});
+    var center=346, scale=15, maxD=0;
+    rows.forEach(function(r){var d=prev?((r.v/(s.count||1))-(r.p/(prevTotal||1)))*100:0;if(Math.abs(d)>maxD)maxD=Math.abs(d);});
+    var dscale=maxD>0?Math.min(scale,80/maxD):scale;
+    o+=svgT(120,26,'份额变化 Δpp（本周 − 上周）',9,'#8ba3bd','start',600);
+    o+='<line x1="'+center+'" y1="'+(H-34)+'" x2="'+center+'" y2="34" stroke="#2a4258" stroke-width="1"/>';
+    for(var i=0;i<rows.length;i++){
+      var y=48+i*(type==='ind'?36:29), r=rows[i], sh=r.v/(s.count||1)*100;
+      var ps=prevTotal?r.p/prevTotal*100:sh, d=prev?sh-ps:0, w=Math.abs(d)*dscale, dc=r.v-r.p;
+      o+=svgT(112,y+3,r.k,9.5,'#bfe9ff','end',600);
+      o+=svgT(112,y+15,sh.toFixed(1)+'%',8,'#5d7a96','end',600);
+      if(prev){
+        if(d){
+          var x=d>0?center:center-w;
+          o+='<rect x="'+x+'" y="'+(y-2)+'" width="'+Math.max(2,w)+'" height="12" rx="3" fill="'+(d>0?'#34d399':'#f87171')+'" opacity=".62"/>';
+        }
+        var dtxt=Math.abs(d)<.05?'0.0pp':(d>0?'+':'')+d.toFixed(1)+'pp';
+        o+=svgT(center+(d>0?w+6:-w-6),y+8,dtxt,8.5,Math.abs(d)<.05?'#5d7a96':(d>0?'#34d399':'#f87171'),d>0?'start':'end',800);
+        o+=svgT(620,y+8,(dc>0?'+':'')+dc+' 宗',9,dc>0?'#fbbf24':(dc<0?'#ff9b9b':'#5d7a96'),'end',700);
+      }
+    }
+    o+=svgT(112,H-8,'← 份额下降',9,'#8ba3bd','start',600);
+    o+=svgT(620,H-8,'份额上升 / 宗数变化 →',9,'#8ba3bd','end',600);
     return '<svg viewBox="0 0 640 '+H+'" id="figPoolStruct">'+o+'</svg>';
   }
   function tableHtml(){
@@ -1826,51 +2010,59 @@ function applyData(obj,src){
     return '<table class="t"><thead><tr><th>项目代码</th><th>阶段</th><th>签约</th><th>池龄</th><th>计划投资</th><th>责任镇街</th><th>风险</th><th>本周动作</th></tr></thead><tbody>'+rows+'</tbody></table>';
   }
   function poolRender(){
-    var s=stats(), d=getDelta(), hist=buildHistory();
-    var k=document.getElementById('poolKpi'); if(k)k.innerHTML=kpiHtml(s,d);
-    var w=document.getElementById('poolWeek'); if(w)w.innerHTML=weekHtml(d);
-    var e=document.getElementById('poolEq'); if(e)e.innerHTML=eqHtml(s,d);
+    var s=stats(), d=getDelta(), hist=buildHistory(), mv=getMoves(), fp=futurePrevCounts(s);
+    var pi=getPrevStruct('ind'), pt=getPrevStruct('town');
+    var hero=document.getElementById('poolHero'); if(hero)hero.innerHTML=heroHtml(s,d);
+    var main=document.getElementById('poolMainChart'); if(main)main.innerHTML=mainSvg(s,d,hist);
     var t=document.getElementById('poolTable'); if(t)t.innerHTML=tableHtml();
-    var fc=document.getElementById('poolFlowChart'); if(fc)fc.innerHTML=flowSvg(s,d);
-    var wc=document.getElementById('poolWeekChart'); if(wc)wc.innerHTML=weekSvg(hist);
+    var fc=document.getElementById('poolFlowChart'); if(fc)fc.innerHTML=migSvg(s,mv);
+    var cc=document.getElementById('poolCohortChart'); if(cc)cc.innerHTML=cohortSvg();
     var dc=document.getElementById('poolDwellChart'); if(dc)dc.innerHTML=dwellSvg(s);
-    var uc=document.getElementById('poolFutureChart'); if(uc)uc.innerHTML=futureSvg(s);
-    var ic=document.getElementById('poolIndChart'); if(ic)ic.innerHTML=structSvg(s,'ind');
-    var tc=document.getElementById('poolTownChart'); if(tc)tc.innerHTML=structSvg(s,'town');
-    var eqn=document.getElementById('poolEqNote');
-    if(eqn)eqn.textContent=POOL_MODE==='demo'
-      ? '示例周：期初 175 + 新签 4 − 出池 1 = 期末 178。真实周更按 CSV 台账计算。'
-      : (d.first?'导入后先记基线：期初 = 期末 = '+s.count+'；下周再导入一次，才有周变化。':'上周快照 + 本周新签 − 本周出池 = 本周存量；出池含投产和退出。');
-    var pct=s.count?Math.round(s.st[0]/s.count*100):0;
+    var uc=document.getElementById('poolFutureChart'); if(uc)uc.innerHTML=futureDeltaSvg(s,fp);
+    var ic=document.getElementById('poolIndChart'); if(ic)ic.innerHTML=structDeltaSvg(s,'ind',pi);
+    var tc=document.getElementById('poolTownChart'); if(tc)tc.innerHTML=structDeltaSvg(s,'town',pt);
+    var n=hist.labels.length, sumNew=hist.new.reduce(function(a,b){return a+b;},0), sumPr=hist.produce.reduce(function(a,b){return a+b;},0), sumEx=hist.exit.reduce(function(a,b){return a+b;},0);
+    var mc=document.getElementById('poolMainCap');
+    if(mc)mc.textContent=n+(n>1?' 周':' 周')+' · '+(hist.stock[0]||s.count)+' → '+s.count;
+    var mn=document.getElementById('poolMainNote');
+    if(mn)mn.textContent=POOL_MODE==='demo'
+      ? '近 '+n+' 周：新签 '+sumNew+' 宗、投产 '+sumPr+' 宗、退出 '+sumEx+' 宗，净增 '+(sumNew-sumPr-sumEx)+' 宗；本周净增 '+d.net+' 宗，'+(d.net>=0?'池子还在蓄水':'池子在失水')+'。'
+      : (d.first?'首周基线：先记快照，下周导入后曲线才会动。':'按周快照：新签 '+sumNew+'、投产 '+sumPr+'、退出 '+sumEx+'，期末 '+s.count+' 宗。');
+    var off=0; for(var i=0;i<5;i++){for(var j=i+1;j<5;j++)off+=(mv.m[i][j]||0);}
     var scap=document.getElementById('poolFlowCap');
-    if(scap)scap.textContent=s.count+' 宗在池 · '+(POOL_MODE==='demo'?'演示':'导入')+' · '+pct+'% 未供地';
+    if(scap)scap.textContent='5 阶段 · '+(d.first?'首周基线':'本周迁移')+' · 前移 '+off+' 宗';
     var snote=document.getElementById('poolFlowNote');
-    if(snote)snote.textContent='签约未供地 '+s.st[0]+' 宗，占池内 '+pct+'%；池子大不代表后劲足，先看供地。';
-    var wcap=document.getElementById('poolWeekCap');
-    if(wcap)wcap.textContent=hist.labels.length>1?('近 '+hist.labels.length+' 周'):'首周基线';
-    var wnote=document.getElementById('poolWeekNote');
-    if(wnote)wnote.textContent=POOL_MODE==='demo'
-      ? '演示周：本周新签 4、出池 1、净增 3；真实周更每次导入后自动累积快照。'
-      : (d.first?'已记本周基线；下周再导入一次，才会出现流入流出对比。':'按导入快照对比：新签、转建设、转试产、出池。');
+    if(snote)snote.textContent='行是上周、列是本周；对角线是留在原阶段，右上为前移，左下为回退。本周新签 '+d.new+' 宗、出池 '+d.out+' 宗（投产 '+d.produce+' / 退出 '+d.exit+'）、阶段前移 '+off+' 宗。';
+    var ccap=document.getElementById('poolCohortCap');
+    if(ccap)ccap.textContent=POOL_MODE==='demo'?'5 个批次 · 当前 '+s.count+' 宗':'按签约半年 · 当前 '+s.count+' 宗';
+    var cnote=document.getElementById('poolCohortNote');
+    if(cnote)cnote.textContent=POOL_MODE==='demo'
+      ? '剩余率=当前仍在池内/该批次初始签约；2024 批次只剩 12 宗（26%），2026 下半年仍 92%——越新越可能只是还没到投产。'
+      : '真实队列存活要累积多次快照；当前先看池内按签约半年的存量分布。';
     var dcap=document.getElementById('poolDwellCap');
     if(dcap)dcap.textContent=s.over12+' 宗超过 12 个月';
     var dnote=document.getElementById('poolDwellNote');
     if(dnote)dnote.textContent='0–3 月 '+s.age[0]+'、3–6 月 '+s.age[1]+'、6–12 月 '+s.age[2]+'、12–24 月 '+s.age[3]+'、>24 月 '+s.age[4]+'；颜色越亮，堆积越重。';
     var ucap=document.getElementById('poolFutureCap');
-    if(ucap)ucap.textContent='未来 12 个月 · '+s.future.reduce(function(a,b){return a+b;},0)+' 宗';
+    var fsum=s.future.reduce(function(a,b){return a+b;},0);
+    if(ucap)ucap.textContent='未来 12 个月 · 计划 '+fsum+' 宗';
     var unote=document.getElementById('poolFutureNote');
     if(unote){
-      var fsum=s.future.reduce(function(a,b){return a+b;},0);
-      unote.textContent='落在未来 12 个月 '+fsum+' 宗，'+(s.count-fsum)+' 宗在 12 个月后/未填；真实台账要填“预计投产月份”，没填的不计入。';
+      if(fp){
+        var negc=0,posc=0;for(var i=0;i<12;i++){var dv=s.future[i]-fp[i];if(dv<0)negc-=dv;else posc+=dv;}
+        unote.textContent='实心=本周计划、虚线=上周计划；本周计划后移 '+negc+' 宗、前移 '+posc+' 宗；总量 '+fsum+' 宗。';
+      }else unote.textContent='首周基线；下周导入一次，才有“上周计划 vs 本周计划”的偏差。';
     }
+    var indN=IND5.filter(function(k){return (s.ind[k]||[0,0,0,0]).reduce(function(a,b){return a+b;},0)>0;}).length;
     var icap=document.getElementById('poolIndCap');
-    if(icap)icap.textContent=IND5.length+' 个产业';
+    if(icap)icap.textContent=indN+' 个产业 · 份额 Δpp';
     var inote=document.getElementById('poolIndNote');
-    if(inote)inote.textContent='电子信息、智能装备、现代食品、新材料、新能源；按产业×阶段堆叠。';
+    if(inote)inote.textContent=pi?'横条为本周份额相对上周的变化；右侧数字为宗数变化。':'首周基线；下周导入后才有份额变化。';
+    var townN=Object.keys(s.town).length;
     var tcap=document.getElementById('poolTownCap');
-    if(tcap)tcap.textContent='Top 8 / '+Object.keys(s.town).length+' 个单元';
+    if(tcap)tcap.textContent=townN>8?'Top 8 / '+townN+' 个单元':townN+' 个单元';
     var tnote=document.getElementById('poolTownNote');
-    if(tnote)tnote.textContent='按镇街×阶段堆叠，取池内项目数前 8；看谁招商多、兑现少。';
+    if(tnote)tnote.textContent=pt?'取池内项目数前 8；横条看份额变化，不只看总量。':'首周基线；下周导入后才有镇街份额变化。';
     var m=document.getElementById('poolMode');
     if(m)m.textContent=POOL_MODE==='demo'
       ? '演示台账：178 宗按 2025 公开总量校准，项目代码匿名；导入 CSV 后替换为真实台账。'
@@ -1927,6 +2119,7 @@ function applyData(obj,src){
         industry:industry,
         park:val(row,p.head,['园区','所在园区','park'])||'其他平台',
         prodMonth:prodMonth,
+        chg:val(row,p.head,['本周状态变化','状态变化','change']),
         owner:val(row,p.head,['责任镇街','镇街','owner'])||'—',
         flag:flagOf(st,age), action:actOf(st), level:'B'});
     });
