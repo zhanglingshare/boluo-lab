@@ -678,6 +678,11 @@ details.tbl table.t{margin:0;border:0;border-radius:0;border-top:1px solid var(-
 
 
 .view{scroll-margin-top:58px}
+.navsel{display:none;background:rgba(8,16,26,.9);color:#e6eef8;border:1px solid rgba(251,191,36,.45);border-radius:8px;padding:8px 10px;font:800 11px/1.2 inherit;letter-spacing:.02em;outline:none}
+@media(max-width:720px){
+  .ni a{display:none}
+  .navsel{display:block;margin-left:auto;max-width:210px;flex:1;min-width:0}
+}
 @media(max-width:560px){
   .phd{padding-top:18px}
   .pnum{font-size:48px}
@@ -701,6 +706,11 @@ details.tbl table.t{margin:0;border:0;border-radius:0;border-top:1px solid var(-
 <linearGradient id="gA3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".24"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient>
 </defs></svg>
 <nav><div class="ni"><span class="brand">博罗 <em>·</em> 产业分析与决策实验室</span>
+<select id="navSel" class="navsel" aria-label="页面导航">
+<option value="s1">01 驾驶舱</option><option value="s2">02 体检</option><option value="s3">03 球探</option>
+<option value="s4">04 关系</option><option value="s5">05 结构</option><option value="s6">06 接续</option>
+<option value="s7">07 风洞</option><option value="s8">08 议事厅</option><option value="s9">09 档案</option>
+<option value="s10">血统/边界</option></select>
 <a href="#s1" class="on">01 驾驶舱</a><a href="#s2">02 体检</a><a href="#s3">03 球探</a><a href="#s4">04 关系</a>
 <a href="#s5">05 结构</a><a href="#s6">06 接续</a><a href="#s7">07 风洞</a><a href="#s8">08 议事厅</a>
 <a href="#s9">09 档案</a><a href="#s10">血统/边界</a></div></nav>
@@ -1298,4 +1308,12 @@ function applyData(obj,src){
   });
 })();
 
+
+(function(){
+  var ns=document.getElementById('navSel');
+  if(!ns)return;
+  function sync(){var h=(location.hash||'#s1').replace('#',''); if(h) ns.value=h;}
+  ns.addEventListener('change',function(){location.hash=ns.value;});
+  window.addEventListener('hashchange',sync); sync();
+})();
 </script></body></html>
