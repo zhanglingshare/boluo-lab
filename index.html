@@ -741,6 +741,39 @@ h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
   #s1 .pmet-n{font-size:44px}
   .pmet-n{font-size:38px}
 }
+
+.pool-mode{margin:8px 14px 12px;padding:8px 11px;border-left:2px solid rgba(251,191,36,.55);background:rgba(50,38,10,.28);border-radius:0 8px 8px 0;font-size:10.5px;line-height:1.7;color:#c9b98d}
+.pool-note{padding:2px 0 10px;font-size:10px;line-height:1.7;color:#5d7a96}
+.pool-eq{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch;padding:10px 0 4px}
+.pool-eq .pe{flex:1;min-width:118px;border:1px solid rgba(120,190,235,.18);border-radius:10px;padding:10px 12px;background:linear-gradient(170deg,rgba(13,21,32,.88),rgba(7,11,17,.94))}
+.pool-eq .pe small{display:block;font-size:9px;letter-spacing:.12em;color:#8ba3bd;margin-bottom:3px}
+.pool-eq .pe b{font-family:var(--num);font-size:24px;color:#fff;font-weight:900;line-height:1.1}
+.pool-eq .pe em{font-style:normal;font-size:9px;color:#5d7a96;margin-left:4px}
+.pool-eq .ope{display:flex;align-items:center;justify-content:center;width:18px;font-size:18px;font-weight:900;color:#5d7a96}
+.pool-eq .pe.out{border-color:rgba(52,211,153,.38);background:linear-gradient(170deg,rgba(8,38,28,.82),rgba(7,11,17,.94))}
+.pool-eq .pe.out b{color:#34d399}
+.pool-eq .pe.in b{color:#fbbf24}
+.pool-eq .pe.drop b{color:#ff9b9b}
+#poolTable{overflow-x:auto}
+#poolTable table.t{min-width:760px}
+.pool-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 14px 4px}
+.pbtn{border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.10);color:#ffd88a;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer;font-family:var(--sans)}
+.pbtn:hover{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.8)}
+.pbtn:active{transform:translateY(1px)}
+.pool-stamp{font-size:9.5px;color:#5d7a96;margin-left:2px}
+#poolTable table{margin:4px 0 0}
+#poolTable td,#poolTable th{font-size:10.5px;padding:7px 8px}
+.pool-tag{display:inline-block;padding:1px 6px;border-radius:5px;font-size:9px;font-weight:800;border:1px solid rgba(120,190,235,.22);color:#8ba3bd}
+.pool-tag.hot{color:#ff9b9b;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.pool-tag.gold{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+@media(max-width:560px){
+  .pool-eq{gap:5px}
+  .pool-eq .pe{min-width:calc(50% - 18px);padding:9px 10px}
+  .pool-eq .pe b{font-size:20px}
+  .pool-eq .ope{display:none}
+  .pool-actions{margin-left:14px;margin-right:14px}
+  .pbtn{flex:1;text-align:center;padding:9px 8px}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="fG1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -759,11 +792,11 @@ h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
 <nav><div class="ni"><span class="brand">博罗 <em>·</em> 产业分析与决策实验室</span>
 <select id="navSel" class="navsel" aria-label="页面导航">
 <option value="s1">01 驾驶舱</option><option value="s2">02 体检</option><option value="s3">03 球探</option>
-<option value="s4">04 关系</option><option value="s5">05 结构</option><option value="s6">06 接续</option>
+<option value="s4">04 关系</option><option value="s5">05 结构</option><option value="s6">06 接续</option><option value="s6b">06B 签约池</option>
 <option value="s7">07 风洞</option><option value="s8">08 议事厅</option><option value="s9">09 档案</option>
 <option value="s10">血统/边界</option></select>
 <a href="#s1" class="on">01 驾驶舱</a><a href="#s2">02 体检</a><a href="#s3">03 球探</a><a href="#s4">04 关系</a>
-<a href="#s5">05 结构</a><a href="#s6">06 接续</a><a href="#s7">07 风洞</a><a href="#s8">08 议事厅</a>
+<a href="#s5">05 结构</a><a href="#s6">06 接续</a><a href="#s6b">06B 签约池</a><a href="#s7">07 风洞</a><a href="#s8">08 议事厅</a>
 <a href="#s9">09 档案</a><a href="#s10">血统/边界</a></div></nav>
 <div class="wrap">
 <div class="view act" id="s1"><header class="phd"><div class="pnum">01<span>COCKPIT</span></div><div class="ptitle"><div>产业驾驶舱</div></div><div class="pmet"><div class="pmet-n">1005.45<i> 亿</i></div><div class="pmet-l">2025 GDP</div></div></header>
@@ -845,14 +878,34 @@ h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
 <div class="v"><b>判断：</b>谁依赖谁、谁连接谁、谁不可替代——<b>比企业排行榜更有决策价值</b>。</div>
 <div class="pager"><a href="#s3">← 上一页</a><a href="#s5">05 结构演化 →</a></div>
 </div>
-<div class="view" id="s5"><header class="phd"><div class="pnum">05<span>STRUCTURE</span></div><div class="ptitle"><div>产业布局与结构演化</div></div><div class="pmet"><div class="pmet-n">1:5:4</div><div class="pmet-l">研究方向</div></div></header>
+<div class="view" id="s5"><header class="phd"><div class="pnum">05<span>STRUCTURE</span></div><div class="ptitle"><div>产业布局与结构演化</div></div><div class="pmet"><div class="pmet-n">1:5:4</div><div class="pmet-l">2030 结构目标</div></div></header>
 <div style="padding:0 14px">
-<div class="h3">两套核算体系不能相减：<b>增加值口径 vs 总产出口径</b>，中间差着一整层中间投入。</div>
+<div class="h3">1:5:4 是 2030 目标：<b>一产 160 / 二产 800 / 三产 640 亿</b>。先统一到增加值口径，再谈差多少、从哪补。</div>
 </div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 05</span> · 实际结构 vs 1:5:4 研究参考</div><svg viewBox="0 0 640 196" id="figStack"><rect x="64" y="48" width="57" height="32" fill="#34d399" opacity=".78" data-bar="1"/><text x="92" y="69" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">10.7%</text><rect x="121" y="48" width="290" height="32" fill="#38bdf8" opacity=".78" data-bar="1"/><text x="266" y="69" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">54.6%</text><rect x="411" y="48" width="185" height="32" fill="#fbbf24" opacity=".78" data-bar="1"/><text x="504" y="69" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">34.7%</text><text x="64" y="39" font-size="10" fill="#bfe9ff" text-anchor="start" font-weight="700">2025 实际 · 增加值口径</text><text x="596" y="39" font-size="9" fill="#5d7a96" text-anchor="end" font-weight="500">A 级</text><rect x="64" y="114" width="53" height="32" fill="#34d399" opacity=".66" data-bar="1"/><text x="91" y="135" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">10%</text><rect x="117" y="114" width="266" height="32" fill="#38bdf8" opacity=".66" data-bar="1"/><text x="250" y="135" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">50%</text><rect x="383" y="114" width="213" height="32" fill="#fbbf24" opacity=".66" data-bar="1"/><text x="490" y="135" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">40%</text><text x="64" y="105" font-size="10" fill="#bfe9ff" text-anchor="start" font-weight="700">1:5:4 · 研究参考 · 总产出口径</text><text x="596" y="105" font-size="9" fill="#5d7a96" text-anchor="end" font-weight="500">非规划</text><rect x="64" y="176" width="9" height="9" rx="2" fill="#34d399"/><text x="77" y="185" font-size="9.5" fill="#8ba3bd" text-anchor="start" font-weight="600">第一产业</text><rect x="194" y="176" width="9" height="9" rx="2" fill="#38bdf8"/><text x="207" y="185" font-size="9.5" fill="#8ba3bd" text-anchor="start" font-weight="600">第二产业</text><rect x="324" y="176" width="9" height="9" rx="2" fill="#fbbf24"/><text x="337" y="185" font-size="9.5" fill="#8ba3bd" text-anchor="start" font-weight="600">第三产业</text></svg></div><div class="mini">上条扣中间投入、下条不扣。<b>不能把上条读成「离 1:5:4 还差多少」</b>。</div></div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 05B</span> · 三产增速 vs 达标线</div><svg viewBox="0 0 640 194" id="figGaprail"><line x1="247" y1="30" x2="247" y2="164" stroke="rgba(120,190,235,.09)"/><line x1="359" y1="30" x2="359" y2="164" stroke="rgba(120,190,235,.09)"/><line x1="470" y1="30" x2="470" y2="164" stroke="rgba(120,190,235,.09)"/><line x1="136" y1="52" x2="498" y2="52" stroke="rgba(120,190,235,.16)"/><rect x="136" y="48" width="290" height="8" rx="4" fill="#34d399" opacity=".55" filter="url(#fG1)"/><rect x="426" y="48" width="72" height="8" rx="4" fill="rgba(248,113,113,.34)"/><line x1="498" y1="45" x2="498" y2="59" stroke="rgba(248,113,113,.75)" stroke-width="1.4"/><circle cx="426" cy="52" r="4.5" fill="#34d399" filter="url(#fG1)" data-bar="1"/><text x="426" y="39" font-size="11" fill="#34d399" text-anchor="middle" font-weight="900">+7.8%</text><text x="495" y="71" font-size="9" fill="#ff9b9b" text-anchor="end" font-weight="700">−1.95</text><text x="124" y="56" font-size="10" fill="#bfe9ff" text-anchor="end" font-weight="600">第一产业</text><line x1="136" y1="100" x2="498" y2="100" stroke="rgba(120,190,235,.16)"/><rect x="136" y="96" width="256" height="8" rx="4" fill="#38bdf8" opacity=".55" filter="url(#fG1)"/><rect x="392" y="96" width="106" height="8" rx="4" fill="rgba(248,113,113,.34)"/><line x1="498" y1="93" x2="498" y2="107" stroke="rgba(248,113,113,.75)" stroke-width="1.4"/><circle cx="392" cy="100" r="4.5" fill="#38bdf8" filter="url(#fG1)" data-bar="1"/><text x="392" y="87" font-size="11" fill="#38bdf8" text-anchor="middle" font-weight="900">+6.9%</text><text x="495" y="119" font-size="9" fill="#ff9b9b" text-anchor="end" font-weight="700">−2.85</text><text x="124" y="104" font-size="10" fill="#bfe9ff" text-anchor="end" font-weight="600">第二产业</text><line x1="136" y1="148" x2="498" y2="148" stroke="rgba(120,190,235,.16)"/><rect x="136" y="144" width="100" height="8" rx="4" fill="#fbbf24" opacity=".55" filter="url(#fG1)"/><rect x="236" y="144" width="262" height="8" rx="4" fill="rgba(248,113,113,.34)"/><line x1="498" y1="141" x2="498" y2="155" stroke="rgba(248,113,113,.75)" stroke-width="1.4"/><circle cx="236" cy="148" r="4.5" fill="#fbbf24" filter="url(#fG1)" data-bar="1"/><text x="236" y="135" font-size="11" fill="#fbbf24" text-anchor="middle" font-weight="900">+2.7%</text><text x="495" y="167" font-size="9" fill="#ff9b9b" text-anchor="end" font-weight="700">−7.05</text><text x="124" y="152" font-size="10" fill="#bfe9ff" text-anchor="end" font-weight="600">第三产业</text><line x1="498" y1="26" x2="498" y2="170" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="6 4"/><text x="505" y="22" font-size="10" fill="#fbbf24" text-anchor="start" font-weight="800">达标 9.75%</text><text x="136" y="186" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">0%</text><text x="247" y="186" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">3%</text><text x="359" y="186" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">6%</text><text x="470" y="186" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">9%</text></svg></div><div class="mini">达标要 9.75%，<b>最快的二产也只有 6.9%</b>——不是谁拖后腿，是整辆车都在限速。</div></div>
+<div class="cards4">
+<div class="c4 op"><div class="t">2030 目标</div><b>160 / 800 / 640</b><br>亿元 · 增加值口径 · 1:5:4</div>
+<div class="c4 prog"><div class="t">2025 实际</div><b>107 / 549 / 349</b><br>亿元 · 10.7 : 54.6 : 34.7</div>
+<div class="c4 ask"><div class="t">五年要补</div><b>+53 / +251 / +291</b><br>亿元 · 缺口主要在第三产业</div>
+<div class="c4 warn"><div class="t">三产增速</div><b>2.7% → 12.9%</b><br>要加速 10.2 个百分点</div>
+</div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 05</span> · 2025 实际 vs 2030 目标 1:5:4</div><svg viewBox="0 0 640 196" id="figStack"><rect x="64" y="48" width="57" height="32" fill="#34d399" opacity=".78" data-bar="1"/><text x="92" y="69" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">10.7%</text><rect x="121" y="48" width="290" height="32" fill="#38bdf8" opacity=".78" data-bar="1"/><text x="266" y="69" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">54.6%</text><rect x="411" y="48" width="185" height="32" fill="#fbbf24" opacity=".78" data-bar="1"/><text x="504" y="69" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">34.7%</text><text x="64" y="39" font-size="10" fill="#bfe9ff" text-anchor="start" font-weight="700">2025 实际 · 增加值口径</text><text x="596" y="39" font-size="9" fill="#5d7a96" text-anchor="end" font-weight="500">A 级</text><rect x="64" y="114" width="53" height="32" fill="#34d399" opacity=".66" data-bar="1"/><text x="91" y="135" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">10%</text><rect x="117" y="114" width="266" height="32" fill="#38bdf8" opacity=".66" data-bar="1"/><text x="250" y="135" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">50%</text><rect x="383" y="114" width="213" height="32" fill="#fbbf24" opacity=".66" data-bar="1"/><text x="490" y="135" font-size="11" fill="#08111c" text-anchor="middle" font-weight="900">40%</text><text x="64" y="105" font-size="10" fill="#bfe9ff" text-anchor="start" font-weight="700">2030 目标 · 1:5:4 · 增加值口径</text><text x="596" y="105" font-size="9" fill="#5d7a96" text-anchor="end" font-weight="500">目标</text><rect x="64" y="176" width="9" height="9" rx="2" fill="#34d399"/><text x="77" y="185" font-size="9.5" fill="#8ba3bd" text-anchor="start" font-weight="600">第一产业</text><rect x="194" y="176" width="9" height="9" rx="2" fill="#38bdf8"/><text x="207" y="185" font-size="9.5" fill="#8ba3bd" text-anchor="start" font-weight="600">第二产业</text><rect x="324" y="176" width="9" height="9" rx="2" fill="#fbbf24"/><text x="337" y="185" font-size="9.5" fill="#8ba3bd" text-anchor="start" font-weight="600">第三产业</text></svg></div><div class="mini">两条都是份额；目标对应 160/800/640 亿。<b>份额可比，绝对额不能混</b>。</div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 05B</span> · 现在增速 vs 目标所需增速</div><svg viewBox="0 0 640 198" id="figStructGap"><line x1="150" y1="34" x2="150" y2="168" stroke="rgba(120,190,235,.09)"/><text x="150" y="184" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">0%</text><line x1="238" y1="34" x2="238" y2="168" stroke="rgba(120,190,235,.09)"/><text x="238" y="184" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">3%</text><line x1="327" y1="34" x2="327" y2="168" stroke="rgba(120,190,235,.09)"/><text x="327" y="184" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">6%</text><line x1="415" y1="34" x2="415" y2="168" stroke="rgba(120,190,235,.09)"/><text x="415" y="184" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">9%</text><line x1="503" y1="34" x2="503" y2="168" stroke="rgba(120,190,235,.09)"/><text x="503" y="184" font-size="9" fill="#5d7a96" text-anchor="middle" font-weight="500">12%</text><line x1="380" y1="56" x2="394" y2="56" stroke="#34d399" stroke-width="2" opacity=".55"/><circle cx="380" cy="56" r="5" fill="#34d399" filter="url(#fG1)" data-bar="1"/><path d="M394 49 L401 56 L394 63 L387 56 Z" fill="#fbbf24" stroke="#fbbf24" stroke-width="1" data-bar="1"/><text x="387" y="45" font-size="10.5" fill="#eaf6ff" text-anchor="middle" font-weight="800">7.8% → 8.3%</text><text x="387" y="76" font-size="10" fill="#ff9b9b" text-anchor="middle" font-weight="900">+0.5pp</text><text x="138" y="60" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">一产</text><line x1="353" y1="100" x2="380" y2="100" stroke="#38bdf8" stroke-width="2" opacity=".55"/><circle cx="353" cy="100" r="5" fill="#38bdf8" filter="url(#fG1)" data-bar="1"/><path d="M380 93 L387 100 L380 107 L373 100 Z" fill="#fbbf24" stroke="#fbbf24" stroke-width="1" data-bar="1"/><text x="366" y="89" font-size="10.5" fill="#eaf6ff" text-anchor="middle" font-weight="800">6.9% → 7.8%</text><text x="366" y="120" font-size="10" fill="#ff9b9b" text-anchor="middle" font-weight="900">+0.9pp</text><text x="138" y="104" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">二产</text><line x1="229" y1="144" x2="530" y2="144" stroke="#fbbf24" stroke-width="2" opacity=".55"/><circle cx="229" cy="144" r="5" fill="#fbbf24" filter="url(#fG1)" data-bar="1"/><path d="M530 137 L537 144 L530 151 L523 144 Z" fill="#fbbf24" stroke="#fbbf24" stroke-width="1" data-bar="1"/><text x="380" y="133" font-size="10.5" fill="#eaf6ff" text-anchor="middle" font-weight="800">2.7% → 12.9%</text><text x="380" y="164" font-size="10" fill="#ff9b9b" text-anchor="middle" font-weight="900">+10.2pp</text><text x="138" y="148" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">三产</text><text x="568" y="24" font-size="9" fill="#8ba3bd" text-anchor="end" font-weight="500">当前增速 → 2030 目标所需增速（五年 CAGR）</text></svg></div><div class="mini">二产只差 0.9pp，一产差 0.5pp；<b>三产要差 10.2pp</b>——主战场在服务业。</div></div>
+<div class="v"><b>两条线不能混：</b>总量线是 1600 亿（模型 p50 1262，达标率 0.0%）；结构线是 1:5:4（三产 640 亿，五年 CAGR 12.9%）。<b>结构达标不等于总量达标</b>：若三产只按 2.7% 惯性走，2030 只有约 399 亿，占比 24.9%，离 40% 还差 15.1pp。</div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 05C</span> · 三产 291 亿增量从哪来</div><svg viewBox="0 0 640 202" id="figStructBridge"><rect x="170" y="46" width="353" height="15" rx="7" fill="#fbbf24" opacity=".30"/><rect x="170" y="46" width="353" height="15" rx="7" fill="#fbbf24" opacity=".70" data-bar="1"/><text x="158" y="58" font-size="10" fill="#bfe9ff" text-anchor="end" font-weight="600">生产性服务业</text><text x="533" y="58" font-size="10.5" fill="#fbbf24" text-anchor="start" font-weight="900">+140</text><rect x="170" y="74" width="126" height="15" rx="7" fill="#38bdf8" opacity=".30"/><rect x="170" y="74" width="126" height="15" rx="7" fill="#38bdf8" opacity=".70" data-bar="1"/><text x="158" y="86" font-size="10" fill="#bfe9ff" text-anchor="end" font-weight="600">商贸物流</text><text x="306" y="86" font-size="10.5" fill="#38bdf8" text-anchor="start" font-weight="900">+50</text><rect x="170" y="102" width="98" height="15" rx="7" fill="#34d399" opacity=".30"/><rect x="170" y="102" width="98" height="15" rx="7" fill="#34d399" opacity=".70" data-bar="1"/><text x="158" y="114" font-size="10" fill="#bfe9ff" text-anchor="end" font-weight="600">居民/公共服务</text><text x="278" y="114" font-size="10.5" fill="#34d399" text-anchor="start" font-weight="900">+39</text><rect x="170" y="130" width="88" height="15" rx="7" fill="#22d3ee" opacity=".30"/><rect x="170" y="130" width="88" height="15" rx="7" fill="#22d3ee" opacity=".70" data-bar="1"/><text x="158" y="142" font-size="10" fill="#bfe9ff" text-anchor="end" font-weight="600">文旅康养</text><text x="268" y="142" font-size="10.5" fill="#22d3ee" text-anchor="start" font-weight="900">+35</text><rect x="170" y="158" width="68" height="15" rx="7" fill="#a78bfa" opacity=".30"/><rect x="170" y="158" width="68" height="15" rx="7" fill="#a78bfa" opacity=".70" data-bar="1"/><text x="158" y="170" font-size="10" fill="#bfe9ff" text-anchor="end" font-weight="600">金融商务</text><text x="248" y="170" font-size="10.5" fill="#a78bfa" text-anchor="start" font-weight="900">+27</text><text x="548" y="26" font-size="10" fill="#fbbf24" text-anchor="end" font-weight="800">三产缺口 291 亿 · 中值拆解</text><text x="170" y="190" font-size="9" fill="#5d7a96" text-anchor="start" font-weight="500">五项合计 = 291 亿；不是统计公报分项，是行动测算。</text><line x1="586" y1="54" x2="586" y2="166" stroke="#fbbf24" stroke-width="1.2" opacity=".45"/><text x="594" y="114" font-size="10" fill="#fbbf24" text-anchor="start" font-weight="900">= 291</text></svg></div><div class="mini">中值情景：生产性服务业 140、商贸物流 50、居民/公共服务 39、文旅 35、金融商务 27。<b>五项合计 291 亿</b>。</div></div>
+<details class="tbl" open><summary>五条赛道 · 目标与先做三件事（展开）</summary><div style="font-size:11px;color:#8ba3bd;margin:8px 0 0">金额单位：亿元；2025 锚点为公开数据，2030 目标为测算值。</div><div style="overflow-x:auto"><table class="t" style="min-width:920px">
+<thead><tr><th>赛道</th><th>2025 锚点</th><th>2030 目标</th><th>需补</th><th>先做三件事</th></tr></thead>
+<tbody>
+<tr><td><b>生产性服务业</b><br><span style="color:#8ba3bd">最大杠杆</span></td><td>营收 181.2 亿<br>占 GDP 仅 12%</td><td>营收 420–450 亿<br>增加值约 230–250 亿</td><td><b>+130–150</b></td><td>① 对 1407 家规上企业做“主辅分离”清单：研发、检测、物流、售后、软件五类，能剥则剥；2026 先新增 30 家规上生产性服务业<br>② 把“3+1”平台落到空间：县域副中心/罗浮未来城做生产性服务业集聚区，每个园区配 1 个公共检测/设计/供应链平台<br>③ 用 8 个百亿集群的订单做筹码，引大湾区研发设计、商务、金融分支来博设点</td></tr>
+<tr><td><b>商贸物流</b><br><span style="color:#8ba3bd">把货留住</span></td><td>批零销售额 497.4 亿<br>交通仓储增加值 13.14 亿</td><td>批零销售额 700 亿<br>交通仓储增加值 28 亿</td><td><b>+45–55</b></td><td>① 大湾区农产品基地三期 + 冷链集配中心，把食品 134.73 亿的原料和成品都留在本地周转<br>② 建公共海外仓/跨境电商园，服务电动车 150+、家具 42.97、食品三个出口型集群<br>③ 批零企业“上限上规”，把专业市场和县域商业做成供应链节点，不只做零售终端</td></tr>
+<tr><td><b>居民/公共服务</b><br><span style="color:#8ba3bd">托底项</span></td><td>社零 296.99 亿<br>住宿 5.42 亿、餐饮 57.32 亿</td><td>本地消费留存率提升<br>随城镇化自然增长</td><td><b>+35–45</b></td><td>① 东山玖号、文旅商贸综合体、夜间经济、首店，把高端消费留在县城<br>② 医疗、教育、养老补短，减少“去惠州/东莞/深圳消费”<br>③ 用文旅过夜率带动住宿、餐饮、零售，不单独靠社零刺激</td></tr>
+<tr><td><b>文旅康养</b><br><span style="color:#8ba3bd">把流量变留量</span></td><td>游客 1028 万<br>旅游收入 51.88 亿</td><td>旅游收入 120–130 亿<br>过夜率 40%</td><td><b>+30–40</b></td><td>① 罗浮山整体提升 + 最美旅游公路二期 + 横河户外运动小镇，做成“登山+康养+研学+夜游”2 天 1 晚产品<br>② 民宿集群、开元名都等酒店把过夜率从低位拉到 40%，住宿营收从 5.42 亿往上做<br>③ 葛洪中医药文化、东纵红色文化做成可收费的康养/研学线路，不只做门票</td></tr>
+<tr><td><b>金融商务</b><br><span style="color:#8ba3bd">嵌进链主</span></td><td>金融增加值 38.97 亿<br>存贷比 96%</td><td>金融增加值 65 亿</td><td><b>+25–30</b></td><td>① 围绕欣旺达、台铃、小刀、椰泰等链主做供应链金融、订单融资、设备融资租赁<br>② 用产业基金/科创基金做“链主+基金+银行”联合体，推制造业中长期贷款<br>③ 引会计、法律、评估、知识产权机构，做企业上市辅导和并购服务</td></tr>
+</tbody></table></div>
+<div class="note" style="padding:8px 11px;color:#8ba3bd">口径：2025 锚点为统计公报/政府工作报告公开值；2030 目标与增加值拆解为行动测算（C 级），不是统计公报分项。五项中值合计 291 亿，与 640−349 对齐。</div>
+</details>
+<div class="v"><b>三条纪律：</b>① 不靠二产掉下去换结构——二产还要年均 7.8%、2030 做到 800 亿；② 不靠重复计算——主辅分离要真剥离、真入统，不能同一笔产值两边记；③ 不靠年底冲量——三产要按 12.9% 的年度路径走，连续两年低于 10% 就说明 1:5:4 已偏离。</div>
 <details class="exd"><summary>外部推演 · 两种口径差在哪</summary><div class="exbody">前者是三次产业扣除中间投入后的增加值占GDP比重；后者是含中间消耗的产业总产出规模占比，核心差异为是否计入中间投入价值。</div></details><details class="exd"><summary>外部推演 · 二产比重下降的两种含义</summary><div class="exbody">前者属结构良性升级，政策侧重推动产城融合、服务业提质扩容；后者存产业空心风险，政策需稳工业底盘、补链强链纾困。</div></details><details class="exd"><summary>外部推演 · 工业怎么带动服务业</summary><div class="exbody">一是工业分工深化，释放研发、运维等服务外包需求；二是工业技术升级，催生数智服务、检验检测等新业态；三是工业规模扩张，带动物流、供应链金融等配套扩容。</div></details><details class="exd"><summary>外部推演 · 农业价值链看哪五环</summary><div class="exbody">重点看标准化种植管控、本地精深加工、地理标志品牌运营、茶文旅融合、本地仓储集散五大环节，推动全链增值收益留存本地。</div></details>
-<div class="v"><b>判断：</b>要研究的不是压低二产比重，而是<b>工业怎么带动服务业、农业怎么延长价值链</b>。</div>
+<div class="v"><b>判断：</b>1:5:4 不是“把二产压到 50%”，而是<b>让三产多长 291 亿</b>；最大的一块不在文旅，在生产性服务业。</div>
 <div class="pager"><a href="#s4">← 上一页</a><a href="#s6">06 增长接续 →</a></div>
 </div>
 <div class="view" id="s6"><header class="phd"><div class="pnum">06<span>PROJECTS</span></div><div class="ptitle"><div>增长接续与项目沙盘</div></div><div class="pmet"><div class="pmet-n">5<i> 阶段</i></div><div class="pmet-l">项目生命周期</div></div></header>
@@ -861,10 +914,58 @@ h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
 </div>
 <div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06</span> · 项目生命周期与 GDP 的关系</div><svg viewBox="0 0 640 200" id="figStairs"><rect x="370" y="40" width="200" height="128" fill="rgba(52,211,153,.07)"/><line x1="70" y1="40" x2="570" y2="40" stroke="#5d7a96" stroke-width="1.4" stroke-dasharray="6 5"/><text x="74" y="33" font-size="9" fill="#8ba3bd" text-anchor="start" font-weight="500">招商口径：签约即按满产计入（错）</text><path d="M70,168 L170,168 L170,168 L270,168 L270,168 L370,168 L370,123.2 L470,123.2 L470,59.2 L570,59.2 L570,40.0" fill="none" stroke="#34d399" stroke-width="2.6" data-bar="1"/><circle cx="70" cy="168" r="4" fill="#34d399"/><circle cx="170" cy="168" r="4" fill="#34d399"/><circle cx="270" cy="168" r="4" fill="#34d399"/><circle cx="370" cy="123.2" r="4" fill="#34d399"/><circle cx="470" cy="59.2" r="4" fill="#34d399"/><circle cx="570" cy="40.0" r="4" fill="#34d399"/><text x="376" y="139" font-size="9.5" fill="#6ee7b7" text-anchor="start" font-weight="700">GDP 从这里才开始计入</text><text x="70" y="190" font-size="10" fill="#bfe9ff" text-anchor="middle" font-weight="700">签约</text><line x1="86" y1="178" x2="154" y2="178" stroke="rgba(120,190,235,.16)"/><text x="170" y="190" font-size="10" fill="#bfe9ff" text-anchor="middle" font-weight="700">审批</text><line x1="186" y1="178" x2="254" y2="178" stroke="rgba(120,190,235,.16)"/><text x="270" y="190" font-size="10" fill="#bfe9ff" text-anchor="middle" font-weight="700">建设</text><line x1="286" y1="178" x2="354" y2="178" stroke="rgba(120,190,235,.16)"/><text x="370" y="190" font-size="10" fill="#bfe9ff" text-anchor="middle" font-weight="700">投产</text><line x1="386" y1="178" x2="454" y2="178" stroke="rgba(120,190,235,.16)"/><text x="470" y="190" font-size="10" fill="#bfe9ff" text-anchor="middle" font-weight="700">爬坡</text><line x1="486" y1="178" x2="554" y2="178" stroke="rgba(120,190,235,.16)"/><text x="570" y="190" font-size="10" fill="#bfe9ff" text-anchor="middle" font-weight="700">满产</text></svg></div><div class="mini">GDP 只认投产—爬坡形成的当期增加值；<b>签约即计入是错的</b>。</div></div>
 <div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06B</span> · 年度计划投产项目 · 三产分布（演示）</div><svg viewBox="0 0 640 252" id="figProj"><rect x="54" y="146" width="52" height="54" rx="3" fill="#34d399" opacity=".92" data-bar="1"/><rect x="54" y="65" width="52" height="81" rx="3" fill="#38bdf8" opacity=".92" data-bar="1"/><rect x="54" y="29" width="52" height="36" rx="3" fill="#fbbf24" opacity=".92" data-bar="1"/><text x="80" y="21" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" filter="url(#fG2)">19</text><text x="80" y="215" font-size="10.5" fill="#8ba3bd" text-anchor="middle">2026</text><rect x="166" y="155" width="52" height="45" rx="3" fill="#34d399" opacity=".92" data-bar="1"/><rect x="166" y="119" width="52" height="36" rx="3" fill="#38bdf8" opacity=".92" data-bar="1"/><rect x="166" y="92" width="52" height="27" rx="3" fill="#fbbf24" opacity=".92" data-bar="1"/><text x="192" y="84" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" filter="url(#fG2)">12</text><text x="192" y="215" font-size="10.5" fill="#8ba3bd" text-anchor="middle">2027</text><rect x="278" y="173" width="52" height="27" rx="3" fill="#34d399" opacity=".92" data-bar="1"/><rect x="278" y="128" width="52" height="45" rx="3" fill="#38bdf8" opacity=".92" data-bar="1"/><rect x="278" y="110" width="52" height="18" rx="3" fill="#fbbf24" opacity=".92" data-bar="1"/><text x="304" y="102" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" filter="url(#fG2)">10</text><text x="304" y="215" font-size="10.5" fill="#8ba3bd" text-anchor="middle">2028</text><rect x="390" y="182" width="52" height="18" rx="3" fill="#34d399" opacity=".92" data-bar="1"/><rect x="390" y="146" width="52" height="36" rx="3" fill="#38bdf8" opacity=".92" data-bar="1"/><rect x="390" y="101" width="52" height="45" rx="3" fill="#fbbf24" opacity=".92" data-bar="1"/><text x="416" y="93" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" filter="url(#fG2)">11</text><text x="416" y="215" font-size="10.5" fill="#8ba3bd" text-anchor="middle">2029</text><rect x="502" y="182" width="52" height="18" rx="3" fill="#34d399" opacity=".92" data-bar="1"/><rect x="502" y="164" width="52" height="18" rx="3" fill="#38bdf8" opacity=".92" data-bar="1"/><rect x="502" y="146" width="52" height="18" rx="3" fill="#fbbf24" opacity=".92" data-bar="1"/><text x="528" y="138" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" filter="url(#fG2)">6</text><text x="528" y="215" font-size="10.5" fill="#8ba3bd" text-anchor="middle">2030</text><rect x="60" y="232" width="10" height="10" rx="3" fill="#34d399"/><text x="74" y="241" font-size="10" fill="#8ba3bd">第一产业</text><rect x="170" y="232" width="10" height="10" rx="3" fill="#38bdf8"/><text x="184" y="241" font-size="10" fill="#8ba3bd">第二产业</text><rect x="280" y="232" width="10" height="10" rx="3" fill="#fbbf24"/><text x="294" y="241" font-size="10" fill="#8ba3bd">第三产业</text></svg></div><div class="mini"><b>签约高峰只在 2026</b>，2027 年后掉到 10 上下——接续断档。</div></div>
-<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06C</span> · 项目库状态分布（演示）</div><svg viewBox="0 0 640 176" id="figSegbar"><rect x="64" y="58" width="158" height="40" fill="#5d7a96" opacity=".9" data-bar="1"/><text x="143" y="76" font-size="13" fill="#04070d" text-anchor="middle" font-weight="900">18</text><text x="143" y="91" font-size="8.5" fill="rgba(4,7,13,.75)" text-anchor="middle" font-weight="600">签约/意向</text><rect x="222" y="58" width="70" height="40" fill="#38bdf8" opacity=".9" data-bar="1"/><text x="258" y="76" font-size="13" fill="#04070d" text-anchor="middle" font-weight="900">8</text><text x="258" y="91" font-size="8.5" fill="rgba(4,7,13,.75)" text-anchor="middle" font-weight="600">审批</text><rect x="293" y="58" width="123" height="40" fill="#a78bfa" opacity=".9" data-bar="1"/><text x="354" y="76" font-size="13" fill="#04070d" text-anchor="middle" font-weight="900">14</text><text x="354" y="91" font-size="8.5" fill="rgba(4,7,13,.75)" text-anchor="middle" font-weight="600">建设</text><rect x="416" y="58" width="176" height="40" fill="#34d399" opacity=".9" data-bar="1"/><text x="504" y="76" font-size="13" fill="#04070d" text-anchor="middle" font-weight="900">20</text><text x="504" y="91" font-size="8.5" fill="rgba(4,7,13,.75)" text-anchor="middle" font-weight="600">投产/爬坡</text><text x="592" y="146" font-size="24" fill="#34d399" text-anchor="end" font-weight="900">20 / 60</text><text x="592" y="164" font-size="9.5" fill="#8ba3bd" text-anchor="end" font-weight="600">真正在投产—爬坡</text></svg></div><div class="mini">60 宗里只有 20 宗在投产—爬坡。<b>签得再多，跑不到产出都不算数</b>。</div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06C</span> · 项目生命周期状态（演示）</div>None</div><div class="mini">60 宗里只有 20 宗在投产—爬坡。<b>这不是签约池</b>；签约池只算未投产项目，见 06B。</div></div>
 <details class="exd"><summary>外部推演 · 四个阶段</summary><div class="exbody">通常分签约落地、工程建设、竣工投产、爬坡达产四阶段。GDP核算当期生产增加值，签约投资额仅为投资意向，未实际形成产出，不能直接计入。</div></details><details class="exd"><summary>外部推演 · 重复计算怎么治</summary><div class="exbody">1. 为项目赋唯一识别码，打通跨部门数据池，系统自动拦截多口径重复报送与计入。 <br>2. 明确分类优先级，按项目核心属性定唯一统计类别，其余维度仅标注、不计考核数。</div></details><details class="exd"><summary>外部推演 · 断档的三个早期信号</summary><div class="exbody">1. 主导产业中小订单、灵活用工连续两月收缩；<br>2. 新设市场主体同比转负；<br>3. 民间固投占比快速走低。</div></details>
 <div class="v"><b>判断：</b>2026 1-10 月固投 −34.9%、工业 −45.7% 已在报信号。盯三条：<b>新设主体转负、中小订单连降两月、民间固投降</b>。</div>
-<div class="pager"><a href="#s5">← 上一页</a><a href="#s7">07 政策风洞 →</a></div>
+<div class="pager"><a href="#s5">← 上一页</a><a href="#s6b">06B 签约池 →</a></div>
+</div>
+<div class="view" id="s6b"><header class="phd"><div class="pnum">06B<span>PIPELINE</span></div><div class="ptitle"><div>签约池：签约未投产</div></div><div class="pmet"><div class="pmet-n">周更</div><div class="pmet-l">周五 17:00</div></div></header>
+<div style="padding:0 14px">
+<div class="h3">入池：正式签约；出池：实际投产。竣工未投产仍留在池内，<b>投产即出池，不等年底</b>。</div>
+</div>
+<div class="cards4" id="poolKpi"></div>
+<div class="pool-mode" id="poolMode">演示台账：178 宗按 2025 公开总量校准，项目代码匿名；导入 CSV 后替换为真实台账。</div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06D</span> · 本周存量账 · 期初 + 新签 − 投产 = 期末</div>
+<div id="poolEq"></div>
+<div class="pool-note" id="poolEqNote">示例周：期初 175 + 新签 4 − 投产 1 = 期末 178。真实周更按 CSV 台账计算。</div>
+</div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06E</span> · 2025 落地→供地→动工→投产</div><svg viewBox="0 0 640 198" id="figPoolFunnel"><rect x="150" y="38" width="402" height="19" rx="9" fill="rgba(120,190,235,.05)"/><rect x="150" y="38" width="402" height="19" rx="9" fill="#fbbf24" opacity=".72" data-bar="1"/><text x="138" y="52" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">落地</text><text x="561" y="52" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="900">231</text><rect x="150" y="72" width="402" height="19" rx="9" fill="rgba(120,190,235,.05)"/><rect x="150" y="72" width="101" height="19" rx="9" fill="#38bdf8" opacity=".72" data-bar="1"/><text x="138" y="86" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">供地</text><text x="260" y="86" font-size="12" fill="#38bdf8" text-anchor="start" font-weight="900">58</text><text x="552" y="86" font-size="9" fill="#ff9b9b" text-anchor="end" font-weight="700">−74.9%</text><rect x="150" y="106" width="402" height="19" rx="9" fill="rgba(120,190,235,.05)"/><rect x="150" y="106" width="89" height="19" rx="9" fill="#22d3ee" opacity=".72" data-bar="1"/><text x="138" y="120" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">新动工</text><text x="248" y="120" font-size="12" fill="#22d3ee" text-anchor="start" font-weight="900">51</text><text x="552" y="120" font-size="9" fill="#ff9b9b" text-anchor="end" font-weight="700">−12.1%</text><rect x="150" y="140" width="402" height="19" rx="9" fill="rgba(120,190,235,.05)"/><rect x="150" y="140" width="92" height="19" rx="9" fill="#34d399" opacity=".72" data-bar="1"/><text x="138" y="154" font-size="10.5" fill="#bfe9ff" text-anchor="end" font-weight="700">新投产</text><text x="251" y="154" font-size="12" fill="#34d399" text-anchor="start" font-weight="900">53</text><text x="552" y="154" font-size="9" fill="#8ba3bd" text-anchor="end" font-weight="700">+3.9% 跨年</text><text x="150" y="186" font-size="9" fill="#5d7a96" text-anchor="start" font-weight="500">同期不同批：投产 53 宗含往年动工项目，不能拿 231 逐级相减。</text></svg></div><div class="mini">231 宗落地、58 宗供地、51 宗新动工、53 宗新投产；<b>堵点在供地，不是签约</b>。不是同一批项目，不能逐级相减。</div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06F</span> · 池内阶段 · <span id="poolStageCap">178 宗（演示）</span></div>
+<div id="poolStageChart"></div>
+<div class="pool-note" id="poolStageNote">签约未供地 120 宗，占池内 67%；池子大不代表后劲足，先看供地。</div></div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06G</span> · 池龄 · <span id="poolAgeCap">28 宗超过 12 个月</span></div>
+<div id="poolAgeChart"></div>
+<div class="pool-note" id="poolAgeNote">0–3 月 40、3–6 月 60、6–12 月 50、12–24 月 22、>24 月 6；长龄未投产要单独盯。</div></div></div>
+<div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 06H</span> · <span id="poolTableTitle">长龄未投产 · 演示台账 Top 8</span></div>
+<div id="poolTable"></div>
+<div class="pool-note">项目代码匿名；真实项目名、投资额、责任镇街通过 CSV 导入后显示。排序：池龄从长到短。</div>
+</div></div>
+<div class="cards4">
+<div class="c4 warn"><div class="t">周五 17:00</div>五张表周五各更新一次；投产当天出池，不等月报。</div>
+<div class="c4 prog"><div class="t">入池证据</div>正式合同/协议 + 计划投资 + 责任镇街；意向/框架/过会不算。</div>
+<div class="c4 op"><div class="t">出池证据</div>第一件合格品 / 纳统产值 / 投产验收；竣工未投产仍在池内。</div>
+<div class="c4 ask"><div class="t">周更口径</div>期初 + 新签 − 投产 = 期末；净增 = 新签 − 投产。</div>
+</div>
+<div class="pool-actions">
+<button id="poolImport" class="pbtn" type="button">导入台账 CSV</button>
+<button id="poolTpl" class="pbtn" type="button">下载模板</button>
+<button id="poolExport" class="pbtn" type="button">导出周快照</button>
+<input id="poolFile" type="file" accept=".csv,text/csv" style="display:none">
+<span id="poolStamp" class="pool-stamp"></span>
+</div>
+<details class="tbl"><summary>周更规则 · 五张表与出池证据（展开）</summary><table class="t">
+<thead><tr><th>节点</th><th>证据</th><th>池内动作</th></tr></thead>
+<tbody>
+<tr><td>正式签约</td><td>合同/协议、计划投资、责任镇街</td><td><b>入池</b>；意向/框架/过会不入池</td></tr>
+<tr><td>供地</td><td>出让合同/不动产权证/交地确认</td><td>留在池内，阶段前移到“供地未动工”</td></tr>
+<tr><td>动工</td><td>施工许可/开工令/现场开工</td><td>留在池内，阶段前移到“动工未竣工”</td></tr>
+<tr><td>竣工</td><td>竣工验收/消防验收/设备安装完成</td><td>留在池内，阶段前移到“竣工未投产”</td></tr>
+<tr><td>投产</td><td>第一件合格品/纳统产值/投产验收</td><td><b>出池</b>；转入 06 项目生命周期</td></tr>
+</tbody></table>
+<div class="note" style="padding:8px 11px;color:#8ba3bd">口径边界：2025 公开数为“落地 231 宗 / 224.7 亿、供地 58 宗 / 2275 亩、新动工 51 宗、新投产 53 宗”（B 级）；池内 178 宗、阶段与账龄为演示台账（C/D 级），不是官方项目清单。真实台账未公开，CSV 只在本机浏览器解析，不上传。</div>
+</details>
+<div class="v"><b>判断：</b>签约池不是“签约喜报墙”，是<b>存量-流量台账</b>：入口只有正式签约，出口只有实际投产；池子越大，越要先问供地和投产。</div>
+<div class="pager"><a href="#s6">← 上一页</a><a href="#s7">07 政策风洞 →</a></div>
 </div>
 <div class="view" id="s7"><header class="phd"><div class="pnum">07<span>WIND TUNNEL</span></div><div class="ptitle"><div>产业政策风洞</div></div><div class="pmet"><div class="pmet-n">0.0%</div><div class="pmet-l">S1 达标率</div></div></header>
 <div style="padding:0 14px">
@@ -920,7 +1021,7 @@ h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
 <details class="exd"><summary>外部推演 · 为什么固定种子</summary><div class="exbody">固定随机种子可消除随机扰动、保障结果可复现；公开参数确保透明可核验，支撑政策情景横向对比，保障结论严谨可信。</div></details><details class="exd"><summary>外部推演 · 为什么看 P10</summary><div class="exbody">均值易被高值拉高、掩盖群体分化；P10反映底部10%群体境况，能捕捉政策兜底效果与公平性，避免“被平均”偏差，更适配民生政策评估导向。</div></details><details class="exd"><summary>外部推演 · 稳健性怎么定义</summary><div class="exbody">横轴为目标评价指标（如净现值、收益率）的数值或变动幅度；纵轴按影响程度降序排列各不确定性输入变量。</div></details><details class="exd"><summary>外部推演 · 抽样次数能证明可靠吗</summary><div class="exbody">资源约束下多方案比选的稳健性，指资源供给、约束边界出现波动时，方案仍能稳定达成预期目标的抗扰可靠程度。</div></details>
 <div class="v grn"><b>结论：</b>1600 亿不是产业题，是<b>投资题</b>。先补投资到 784 亿（25.5%），再叠 AI（64.75%）。<b>顺序不能反。</b></div>
 <div class="v red"><b>红线：</b>抽样次数不能证明预测可靠；SEM 系数不能当增长系数；网络中心性不能当经济贡献。全部参数 C 级可追溯。</div>
-<div class="pager"><a href="#s6">← 上一页</a><a href="#s8">08 决策议事厅 →</a></div>
+<div class="pager"><a href="#s6b">← 上一页</a><a href="#s8">08 决策议事厅 →</a></div>
 </div>
 <div class="view" id="s8"><header class="phd"><div class="pnum">08<span>COUNCIL</span></div><div class="ptitle"><div>决策议事厅</div></div><div class="pmet"><div class="pmet-n">0<i> 票</i></div><div class="pmet-l">AI 无表决权</div></div></header>
 <div style="padding:0 14px">
@@ -970,8 +1071,8 @@ h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
 <thead><tr><th>级别</th><th>含义</th><th>本页哪些数属于这一级</th></tr></thead><tbody>
 <tr><td>A 统计公报</td><td>可直接引用</td><td>GDP 1005.45 亿；三产 107.44 / 549.01 / 349.00（10.7 / 54.6 / 34.7%）；增速 +7.8 / +6.9 / +2.7%；2030 目标 1600 亿（2026-02 报告）；规上工业总产值 2000 亿+（2025）；规上工业增加值 +8.7%（2025）/ +8.5%（2026 1-10 月）；工业投资 230 亿+、占固投近六成；研发投入 40.67 亿 +8.5%；园区产值 471.14 亿 / 增加值 121.66 亿；招商过会 266 宗 / 548.6 亿、落地 231 宗 / 224.7 亿；先进/高技术产值 +16.2 / +14.6%（2026 1-10 月）；固投 −18.8%（2025）/ −34.9%（2026 1-10 月）；工业投资 −12.7% / −45.7%；社零 296.99 亿 +3.9%；旅游 51.88 亿 +19.1%；农业 169.24 亿；规上企业 1407 家；高企 686（公报）/710（报告）</td></tr>
 <tr><td>B 部门提供</td><td>须注明单位与时间</td><td>镇街：罗阳 238.7 / 石湾 147.7 / 湖镇 68.7 / 长宁 70.19（含福田、罗浮山）/ 龙华 25.6（预计）/ 泰美 41.76 / 柏塘 25.4 / 杨侨 23.42 / 杨村 19.05 / 横河 18.6 / 观音阁 7.2 亿（2025）；园洲 2025E 178.0 亿（C 推算）；龙溪 2020 65.64 / 公庄 2023 12.56 / 石坝 2020 13.07 / 麻陂 2021 7.4 亿（历史基期）。集群：电子信息 773.8 / 新材料 318.8（2024推算）/ 新能源 174.7（2024推算）/ 智能出行 150+ / 智能装备 146.56 / 现代食品 134.73 / 智能家居 42.97（家具口径）；绿色食品未单列。散热 50 家 / 105 亿；高企 686/710；专精 178 家</td></tr>
-<tr><td>C 模型输出</td><td>附参数与种子，可复现</td><td>增长核算 α=0.50／g<sub>L</sub>=0.3%／g<sub>A</sub>=1.2%；PIM 资本产出比 3.5、折旧 5.5%；五路年投资 23/26/9/58/17 亿（由固投 360 亿按行业分摊）；资本强度 3.0/2.5/3.5，增加值率 28%/55%/60%；Logistic k=1.2；投资 sd 18–25%；seed 7 · 2000 局；S0/S1 分位与达标率；9.75% CAGR（算术）；资源漏斗 100→31（示意）</td></tr>
-<tr><td>D 待核实</td><td>无书面口径</td><td>16 个行政单元均有历史 GDP，但 2025 公开值仅 11 个（龙华 25.6 为预计；园洲 178.0 为 C 推算；龙溪/公庄/石坝/麻陂为 2020–2023 基期）；8 个集群 7 个有规模数，绿色食品缺单列口径；体检 / 球探 / 关系页的演示评分与合成数据</td></tr>
+<tr><td>C 模型输出</td><td>附参数与种子，可复现</td><td>增长核算 α=0.50／g<sub>L</sub>=0.3%／g<sub>A</sub>=1.2%；PIM 资本产出比 3.5、折旧 5.5%；五路年投资 23/26/9/58/17 亿（由固投 360 亿按行业分摊）；资本强度 3.0/2.5/3.5，增加值率 28%/55%/60%；Logistic k=1.2；投资 sd 18–25%；seed 7 · 2000 局；S0/S1 分位与达标率；9.75% CAGR（算术）；1:5:4 目标 160/800/640 与三产 12.9% 为按 1600 亿目标测算（目标口径由用户给定，公开文件未检索到原文）；资源漏斗 100→31（示意）</td></tr>
+<tr><td>D 待核实</td><td>无书面口径</td><td>16 个行政单元均有历史 GDP，但 2025 公开值仅 11 个（龙华 25.6 为预计；园洲 178.0 为 C 推算；龙溪/公庄/石坝/麻陂为 2020–2023 基期）；8 个集群 7 个有规模数，绿色食品缺单列口径；签约池 178 宗、阶段/账龄为演示台账；体检 / 球探 / 关系页的演示评分与合成数据</td></tr>
 </tbody></table></div>
 <div class="box"><div class="chart"><div class="chart-hd"><span class="fig">FIG 10</span> · 数据血统构成</div><svg viewBox="0 0 640 210" id="figDonut"><path d="M180.00,44.00 A74,74 0 1 1 127.67,170.33" fill="none" stroke="#34d399" stroke-width="26" opacity=".92" data-bar="1"/><path d="M127.67,170.33 A74,74 0 0 1 127.67,65.67" fill="none" stroke="#38bdf8" stroke-width="26" opacity=".92" data-bar="1"/><path d="M127.67,65.67 A74,74 0 0 1 160.85,46.52" fill="none" stroke="#fbbf24" stroke-width="26" opacity=".92" data-bar="1"/><path d="M160.85,46.52 A74,74 0 0 1 180.00,44.00" fill="none" stroke="#f87171" stroke-width="26" opacity=".92" data-bar="1"/><text x="180" y="106" font-size="24" font-weight="900" fill="#fff" text-anchor="middle" filter="url(#fG2)">24</text><text x="180" y="136" font-size="10" fill="#5d7a96" text-anchor="middle">标注项总数</text><rect x="392" y="25" width="11" height="11" rx="3" fill="#34d399"/><text x="409" y="34" font-size="11" fill="#bfe9ff">A 统计公报</text><text x="600" y="34" font-size="11" font-weight="800" fill="#fff" text-anchor="end">15 项 · 62%</text><rect x="392" y="63" width="11" height="11" rx="3" fill="#38bdf8"/><text x="409" y="72" font-size="11" fill="#bfe9ff">B 部门提供</text><text x="600" y="72" font-size="11" font-weight="800" fill="#fff" text-anchor="end">6 项 · 25%</text><rect x="392" y="101" width="11" height="11" rx="3" fill="#fbbf24"/><text x="409" y="110" font-size="11" fill="#bfe9ff">C 模型输出</text><text x="600" y="110" font-size="11" font-weight="800" fill="#fff" text-anchor="end">2 项 · 8%</text><rect x="392" y="139" width="11" height="11" rx="3" fill="#f87171"/><text x="409" y="148" font-size="11" fill="#bfe9ff">D 待核实</text><text x="600" y="148" font-size="11" font-weight="800" fill="#fff" text-anchor="end">1 项 · 5%</text></svg></div><div class="mini">A + C 是主力（公报与可复现模型），<b>D 级只作内部讨论</b>。</div></div>
 <div style="padding:0 14px"><div class="h2"><span class="badge">界</span><h2 style="font-size:19px;font-weight:900">它是什么 · 它不是什么</h2><span class="en">BOUNDARY</span></div></div>
@@ -1359,6 +1460,246 @@ function applyData(obj,src){
   });
 })();
 
+
+(function(){
+  var STAGE_NAMES=['签约未供地','供地未动工','动工未竣工','竣工未投产'];
+  var TOWN16=['罗阳','龙溪','石湾','园洲','湖镇','长宁','泰美','龙华','柏塘','杨侨','杨村','横河','观音阁','公庄','石坝','麻陂'];
+  function pad(n){return (n<10?'0':'')+n;}
+  function ym(months){
+    var d=new Date(Date.now()-months*2629800000);
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  function ageOf(s){
+    var d=new Date(s);
+    if(isNaN(d.getTime()))return 0;
+    return Math.max(0,(Date.now()-d.getTime())/2629800000);
+  }
+  function flagOf(stage,age){
+    if(stage===3)return '竣工未投产';
+    if(age>=24)return '超24月未投产';
+    if(age>=12&&stage===0)return '长龄未供地';
+    if(age>=12&&stage===1)return '长龄未动工';
+    if(age>=18&&stage===2)return '长龄未竣工';
+    return '';
+  }
+  function actOf(stage){
+    return stage===0?'核供地':stage===1?'核开工':stage===2?'核竣工':'核投产';
+  }
+  var POOL_DEMO=(function(){
+    var stageCounts=[120,28,22,8];
+    var ageBuckets=[];
+    var counts=[40,60,50,22,6];
+    for(var b=0;b<5;b++){for(var i=0;i<counts[b];i++)ageBuckets.push(b);}
+    for(var i=ageBuckets.length-1;i>0;i--){var j=(i*37+11)%(i+1);var tmp=ageBuckets[i];ageBuckets[i]=ageBuckets[j];ageBuckets[j]=tmp;}
+    var arr=[], idx=0;
+    for(var s=0;s<4;s++){
+      for(var k=0;k<stageCounts[s];k++){
+        var ageBase=[1.2,3.8,9.2,17.6,28.8][ageBuckets[idx]];
+        var ageStep=[0.3,0.3,0.4,0.8,1.2][ageBuckets[idx]];
+        var age=ageBase+(idx%5)*ageStep;
+        arr.push({code:'BL-P'+String(idx+1).padStart(3,'0'),name:'',stage:s,age:age,
+          signed:ym(age),invest:0,owner:TOWN16[idx%16],
+          flag:flagOf(s,age),action:actOf(s),level:'D'});
+        idx++;
+      }
+    }
+    var raw=0;
+    arr.forEach(function(p,i){p.invest=0.6+((i*37)%230)/100;raw+=p.invest;});
+    var scale=224.7/raw, sum=0;
+    arr.forEach(function(p,i){
+      p.invest=Math.round(p.invest*scale*100)/100; sum+=p.invest;
+      if(i===arr.length-1)p.invest=Math.round((p.invest+(224.7-sum))*100)/100;
+    });
+    return arr;
+  })();
+  var POOL=POOL_DEMO.slice();
+  var POOL_MODE='demo';
+  window.POOL=POOL;
+  function stats(){
+    var st=[0,0,0,0], age=[0,0,0,0,0], inv=0, asum=0, over12=0;
+    POOL.forEach(function(p){
+      st[p.stage]++; inv+=p.invest||0; asum+=p.age||0;
+      if(p.age<3)age[0]++; else if(p.age<6)age[1]++; else if(p.age<12)age[2]++; else if(p.age<24)age[3]++; else age[4]++;
+      if(p.age>=12)over12++;
+    });
+    return {count:POOL.length,st:st,age:age,inv:inv,avg:POOL.length?asum/POOL.length:0,over12:over12};
+  }
+  function kpiHtml(s){
+    var inv=s.inv.toFixed(1), avg=s.avg.toFixed(1);
+    var demo=POOL_MODE==='demo';
+    return '<div class="c4 warn"><div class="t">池内</div><b>'+s.count+' 宗</b><br><span style="color:#8ba3bd">'+(demo?'C 推算：2025 落地 231 − 新投产 53':'导入台账 · 本地解析')+'</span></div>'+
+      '<div class="c4 prog"><div class="t">计划投资</div><b>'+inv+' 亿</b><br><span style="color:#8ba3bd">'+(demo?'B 2025 落地口径；不是池内存量精确值':'导入计划投资合计')+'</span></div>'+
+      '<div class="c4 ask"><div class="t">2025 周均入池 / 出池</div><b>4.4 / 1.0 宗</b><br><span style="color:#8ba3bd">C 2025 公开流量 ÷ 52 周</span></div>'+
+      '<div class="c4 op"><div class="t">池龄</div><b>'+avg+' 个月</b><br><span style="color:#8ba3bd">'+(demo?'D 演示台账；':'导入台账；')+s.over12+' 宗超过 12 个月</span></div>';
+  }
+  function eqHtml(s){
+    var wkNew=POOL_MODE==='demo'?4:0, wkOut=POOL_MODE==='demo'?1:0;
+    var open=s.count-wkNew+wkOut, close=open+wkNew-wkOut;
+    return '<div class="pool-eq">'+
+      '<div class="pe"><small>期初池</small><b>'+open+'</b><em>宗</em></div><div class="ope">+</div>'+
+      '<div class="pe in"><small>本周新签</small><b>'+wkNew+'</b><em>宗</em></div><div class="ope">−</div>'+
+      '<div class="pe drop"><small>本周投产</small><b>'+wkOut+'</b><em>宗</em></div><div class="ope">=</div>'+
+      '<div class="pe out"><small>期末池</small><b>'+close+'</b><em>宗 · 净增 '+(wkNew-wkOut)+'</em></div>'+
+      '</div>';
+  }
+  function svgT(x,y,t,size,fill,anchor,weight){
+    return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" text-anchor="'+(anchor||'start')+'" font-weight="'+(weight||600)+'">'+t+'</text>';
+  }
+  function stageSvg(s){
+    var names=['签约未供地','供地未动工','动工未竣工','竣工未投产'];
+    var colors=['#ff9b9b','#fbbf24','#38bdf8','#34d399'];
+    var total=s.count||1, max=Math.max.apply(null,s.st.concat([1])), o='';
+    for(var i=0;i<4;i++){
+      var y=52+i*34, ww=s.st[i]/max*402;
+      o+='<rect x="150" y="'+(y-10)+'" width="'+ww+'" height="19" rx="9" fill="'+colors[i]+'" opacity=".70"/>';
+      o+=svgT(138,y+4,names[i],10,'#bfe9ff','end',600);
+      o+=svgT(150+ww+9,y+4,s.st[i]+' 宗 · '+Math.round(s.st[i]/total*100)+'%',9.5,colors[i],'start',800);
+    }
+    return '<svg viewBox="0 0 640 196" id="figPoolStage">'+o+'</svg>';
+  }
+  function ageSvg(s){
+    var names=['0–3','3–6','6–12','12–24','>24'];
+    var colors=['#34d399','#38bdf8','#22d3ee','#fbbf24','#f87171'];
+    var max=Math.max.apply(null,s.age.concat([1])), o='';
+    var x0=94, base=158, top=48, mx=max;
+    for(var i=0;i<5;i++){
+      var bw=58, cx=x0+i*92, hh=s.age[i]/mx*(base-top);
+      o+='<rect x="'+cx+'" y="'+(base-hh)+'" width="'+bw+'" height="'+hh+'" rx="4" fill="'+colors[i]+'" opacity=".72"/>';
+      o+=svgT(cx+bw/2,base-hh-8,String(s.age[i]),11,colors[i],'middle',900);
+      o+=svgT(cx+bw/2,base+15,names[i],9,'#8ba3bd','middle',600);
+    }
+    var xb=x0+3*92-7;
+    o+='<line x1="'+xb+'" y1="34" x2="'+xb+'" y2="'+base+'" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="5 4" opacity=".8"/>';
+    o+=svgT(xb+6,28,'12 个月',9,'#fbbf24','start',800);
+    return '<svg viewBox="0 0 640 198" id="figPoolAge">'+o+'</svg>';
+  }
+  function tableHtml(){
+    var buckets=[[],[],[],[]];
+    POOL.forEach(function(p){buckets[p.stage].push(p);});
+    var top=[], seen={};
+    buckets.forEach(function(b){
+      b.sort(function(x,y){return y.age-x.age;});
+      b.slice(0,2).forEach(function(p){if(!seen[p.code]){top.push(p);seen[p.code]=1;}});
+    });
+    POOL.slice().sort(function(a,b){return b.age-a.age;}).forEach(function(p){
+      if(top.length<8&&!seen[p.code]){top.push(p);seen[p.code]=1;}
+    });
+    var rows=top.slice(0,8).map(function(p){
+      var tag=p.flag?'<span class="pool-tag hot">'+p.flag+'</span>':'<span class="pool-tag">正常</span>';
+      return '<tr><td>'+p.code+(p.name?'<br><span style="color:#5d7a96">'+p.name+'</span>':'')+'</td>'+
+        '<td>'+STAGE_NAMES[p.stage]+'</td><td>'+p.signed+'</td><td><b>'+p.age.toFixed(1)+'</b> 月</td>'+
+        '<td>'+p.invest.toFixed(2)+' 亿</td><td>'+p.owner+'</td><td>'+tag+'</td><td>'+p.action+'</td></tr>';
+    }).join('');
+    return '<table class="t"><thead><tr><th>项目代码</th><th>阶段</th><th>签约</th><th>池龄</th><th>计划投资</th><th>责任镇街</th><th>风险</th><th>本周动作</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  function poolRender(){
+    var s=stats();
+    var k=document.getElementById('poolKpi'); if(k)k.innerHTML=kpiHtml(s);
+    var e=document.getElementById('poolEq'); if(e)e.innerHTML=eqHtml(s);
+    var t=document.getElementById('poolTable'); if(t)t.innerHTML=tableHtml();
+    var sc=document.getElementById('poolStageChart'); if(sc)sc.innerHTML=stageSvg(s);
+    var ac=document.getElementById('poolAgeChart'); if(ac)ac.innerHTML=ageSvg(s);
+    var eqn=document.getElementById('poolEqNote');
+    if(eqn)eqn.textContent=POOL_MODE==='demo'
+      ? '示例周：期初 175 + 新签 4 − 投产 1 = 期末 178。真实周更按 CSV 台账计算。'
+      : '导入后先记基线：期初 = 期末 = '+s.count+'；下周再填新签与投产。';
+    var pct=s.count?Math.round(s.st[0]/s.count*100):0;
+    var scap=document.getElementById('poolStageCap');
+    if(scap)scap.textContent=s.count+' 宗 · '+(POOL_MODE==='demo'?'演示':'导入')+' · '+pct+'% 未供地';
+    var snote=document.getElementById('poolStageNote');
+    if(snote)snote.textContent='签约未供地 '+s.st[0]+' 宗，占池内 '+pct+'%；池子大不代表后劲足，先看供地。';
+    var acap=document.getElementById('poolAgeCap');
+    if(acap)acap.textContent=s.over12+' 宗超过 12 个月';
+    var anote=document.getElementById('poolAgeNote');
+    if(anote)anote.textContent='0–3 月 '+s.age[0]+'、3–6 月 '+s.age[1]+'、6–12 月 '+s.age[2]+'、12–24 月 '+s.age[3]+'、>24 月 '+s.age[4]+'；长龄未投产要单独盯。';
+    var m=document.getElementById('poolMode');
+    if(m)m.textContent=POOL_MODE==='demo'
+      ? '演示台账：178 宗按 2025 公开总量校准，项目代码匿名；导入 CSV 后替换为真实台账。'
+      : '已导入 '+s.count+' 宗台账（本地解析，不上传）；项目名称、投资额、责任镇街来自导入文件，数据级别按来源标注。';
+    var st=document.getElementById('poolStamp');
+    if(st)st.textContent='当前快照：'+new Date().toLocaleString('zh-CN',{hour12:false});
+    var tt=document.getElementById('poolTableTitle');
+    if(tt)tt.textContent='长龄未投产 · '+(POOL_MODE==='demo'?'演示台账':'导入台账')+' Top 8';
+    window.POOL=POOL;
+  }
+  function stageIdx(s){
+    s=s||'';
+    if(/未投产/.test(s))return 3;
+    if(/未竣工/.test(s))return 2;
+    if(/未动工/.test(s))return 1;
+    if(/未供地/.test(s))return 0;
+    if(/投产/.test(s))return -1;
+    if(/竣工/.test(s))return 3;
+    if(/动工|开工|建设/.test(s))return 2;
+    if(/供地|土地/.test(s))return 1;
+    return 0;
+  }
+  function parseCSV(text){
+    text=text.replace(/^\uFEFF/,'').replace(/\r/g,'');
+    var lines=text.split('\n').filter(function(x){return x.trim();});
+    var head=lines.shift().split(',').map(function(x){return x.trim();});
+    var rows=lines.map(function(line){return line.split(',').map(function(x){return x.trim();});});
+    return {head:head,rows:rows};
+  }
+  function val(row,head,names){
+    for(var i=0;i<names.length;i++){var k=head.indexOf(names[i]);if(k>=0)return (row[k]||'').trim();}
+    return '';
+  }
+  function importCSV(text){
+    var p=parseCSV(text), out=[];
+    p.rows.forEach(function(row,i){
+      var produce=val(row,p.head,['投产日期','投产时间','produce_date','produce']);
+      if(produce)return;
+      var st=stageIdx(val(row,p.head,['阶段','状态','stage']));
+      if(st<0)return;
+      var signed=val(row,p.head,['签约日期','签约时间','signed','sign_date']);
+      var age=signed?ageOf(signed):0;
+      out.push({code:val(row,p.head,['项目代码','项目编号','code'])||('IMP-'+String(i+1).padStart(3,'0')),
+        name:val(row,p.head,['项目名称','name']),
+        stage:st, age:age, signed:signed||ym(age),
+        invest:parseFloat(val(row,p.head,['计划投资(亿元)','计划投资','投资额','invest']))||0,
+        owner:val(row,p.head,['责任镇街','镇街','owner'])||'—',
+        flag:flagOf(st,age), action:actOf(st), level:'B'});
+    });
+    if(!out.length){toast('未识别到有效项目：请检查表头和阶段');return;}
+    POOL=out; POOL_MODE='real'; poolRender(); toast('已导入 '+out.length+' 宗（本地解析，不上传）');
+  }
+  function download(name,content,type){
+    var blob=new Blob([content],{type:type||'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.id==='poolTpl'){
+      var csv='\uFEFF项目代码,项目名称,阶段,签约日期,计划投资(亿元),责任镇街,投产日期\n'+
+        'BL-P001,示例项目A,签约未供地,2026-01-15,1.20,罗阳,\n'+
+        'BL-P002,示例项目B,供地未动工,2026-03-01,0.80,石湾,\n'+
+        'BL-P003,示例项目C,动工未竣工,2026-05-20,2.50,龙溪,\n'+
+        'BL-P004,示例项目D,竣工未投产,2026-09-10,1.10,园洲,\n';
+      download('签约池台账模板.csv',csv,'text/csv;charset=utf-8');
+      if(typeof toast==='function')toast('模板已下载：字段不要含逗号');
+    }
+    if(t&&t.id==='poolExport'){
+      var s=stats();
+      var snap={generated_at:new Date().toISOString(),mode:POOL_MODE,count:s.count,invest:s.inv,
+        stage:STAGE_NAMES.map(function(n,i){return {name:n,count:s.st[i]};}),
+        age:{'0-3':s.age[0],'3-6':s.age[1],'6-12':s.age[2],'12-24':s.age[3],'>24':s.age[4]},
+        projects:POOL};
+      download('签约池周快照_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(snap,null,2),'application/json');
+      if(typeof toast==='function')toast('周快照已导出');
+    }
+    if(t&&t.id==='poolImport'){var f=document.getElementById('poolFile');if(f)f.click();}
+  });
+  var pf=document.getElementById('poolFile');
+  if(pf)pf.addEventListener('change',function(){
+    var f=pf.files&&pf.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){importCSV(String(r.result||''));pf.value='';};
+    r.readAsText(f,'UTF-8');
+  });
+  poolRender();
+})();
 
 (function(){
   var ns=document.getElementById('navSel');
