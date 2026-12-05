@@ -783,7 +783,7 @@ function paint(){
   var gp=document.getElementById('rGap'); if(gp)gp.textContent=Math.round(r.gap);
   var g50=document.getElementById('gP50'); if(g50)g50.textContent=Math.round(r.p50);
   var rex=document.getElementById('rExt');
-  if(rex){ if(EXT){ var pe=DAT.gdp*Math.pow(1+EXT.value/100,5); rex.textContent=Math.round(pe); } else rex.textContent='—'; }
+  if(rex){ if(EXT){ var pe=DAT.gdp*Math.pow(1+EXT.w/100,5); rex.textContent=Math.round(pe); } else rex.textContent='—'; }
   var gg=document.getElementById('gGap'); if(gg)gg.textContent='距 '+DAT.target+' 还差 '+Math.round(r.gap)+' 亿';
   var ga=document.getElementById('gArc'), nd=document.getElementById('gNeedle');
   if(ga&&nd){var LO=1000,HI=1700,a2=Math.PI*(180-(r.p50-LO)/(HI-LO)*180)/180;
@@ -805,15 +805,22 @@ function probe(u){
       .catch(function(){clearTimeout(to);res({ok:false,ms:Date.now()-t0});});
   });
 }
-function fetchExt(){
-  var u='https://api.worldbank.org/v2/country/CHN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=3&date=2024:2026';
+function wb(ind){
+  var u='https://api.worldbank.org/v2/country/CHN/indicator/'+ind+'?format=json&per_page=4&date=2023:2026';
   return fetch(u).then(function(r){return r.json();}).then(function(j){
-    var rows=(j&&j[1])||[], pick=null;
+    var rows=(j&&j[1])||[], pick=null, up=(j[0]&&j[0].lastupdated)||'';
     for(var i=0;i<rows.length;i++){ if(rows[i].value!=null){pick=rows[i];break;} }
-    if(!pick) throw new Error('无有效观测');
-    EXT={value:+pick.value, year:pick.date, updated:(j[0]&&j[0].lastupdated)||''};
-    var w=document.getElementById('tkExtWrap'), t=document.getElementById('tkExt');
-    if(w)w.style.display=''; if(t)t.textContent=EXT.value.toFixed(2)+'% · '+EXT.year;
+    return {v:pick?+pick.value:null, y:pick?pick.date:'', up:up, ind:ind};
+  }).catch(function(){ return {v:null,y:'',up:'',ind:ind}; });
+}
+function fetchExt(){
+  return wb('NY.GDP.MKTP.KD.ZG').then(function(g){ return wb('NV.SRV.TOTL.KD.ZG').then(function(sv){ return wb('NV.IND.MANF.KD.ZG').then(function(mf){ return [g,sv,mf]; });});}).then(function(a){
+    var g=a[0], sv=a[1], mf=a[2];
+    if(g.v==null) throw new Error('世行 GDP 增速无观测');
+    var w=0.107*g.v + 0.546*(mf.v!=null?mf.v:g.v) + 0.347*(sv.v!=null?sv.v:g.v);
+    EXT={g:g.v, s:sv.v, m:mf.v, w:w, y:g.y, updated:g.up, mfgMissing:(mf.v==null)};
+    var t=document.getElementById('tkExt'); if(t)t.textContent=EXT.w.toFixed(2)+'% · '+EXT.y;
+    var tw=document.getElementById('tkExtWrap'); if(tw)tw.style.display='';
     return EXT;
   });
 }
@@ -832,15 +839,15 @@ function doWeb(){
   DAT=Object.assign({},BASE_DAT); CUSTOM=false;
   var ps=SRC.map(function(s){return probe(s[1]).then(function(r){lines.push((r.ok?'<span style="color:#8ef0c4">可达</span>':'<span class="bad">失败</span>')+' · '+s[0]+' · '+r.ms+'ms');});});
   var pe=fetchExt().then(function(e){
-    lines.push('<b>外部锚</b> · 世界银行 API · 中国 '+e.year+' 年 GDP 增速 '+e.value.toFixed(2)+'% · 源更新 '+e.updated);
+    lines.push('<b>外部锚</b> · 世界银行 API · '+e.y+' 年：GDP '+e.g.toFixed(2)+'% · 服务业 '+(e.s!=null?e.s.toFixed(2)+'%':'缺')+' · 制造业 '+(e.m!=null?e.m.toFixed(2)+'%':'缺，用 GDP 替代')+' · 加权 '+e.w.toFixed(2)+'% · 源更新 '+e.updated);
   }).catch(function(err){ lines.push('<span class="bad">外部锚失败</span> · '+err.message); });
   log(lines);
   return Promise.all(ps.concat([pe])).then(function(){
     stampSnap(); var r=paint();
-    var ex=EXT?(' · 外部锚情景 '+Math.round(DAT.gdp*Math.pow(1+EXT.value/100,5))+' 亿'):'';
+    var ex=EXT?(' · 外部锚情景 '+Math.round(DAT.gdp*Math.pow(1+EXT.w/100,5))+' 亿'):'';
     lines.push('<b>已按公开源重算</b> → p50 '+Math.round(r.p50)+' 亿 · 达标率 '+r.rate.toFixed(1)+'% · 缺口 '+Math.round(r.gap)+' 亿'+ex);
     log(lines); flash();
-    toast('已更新 · 快照 '+SNAP+' · 外部锚 '+(EXT?EXT.value.toFixed(2)+'%':'未取到'));
+    toast('已更新 · 快照 '+SNAP+' · 外部锚 '+(EXT?EXT.w.toFixed(2)+'%':'未取到'));
   });
 }
 function parseFile(txt){
