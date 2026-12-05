@@ -677,6 +677,45 @@ details.tbl table.t{margin:0;border:0;border-radius:0;border-top:1px solid var(-
 .ad-note code{color:#bfe9ff;font-family:ui-monospace,Menlo,monospace;background:rgba(120,190,235,.08);padding:1px 5px;border-radius:4px}
 
 
+/* ===== MOTION LAYER · 克制的持续动效 ===== */
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{from{width:0;opacity:0}to{width:120px;opacity:1}}
+@keyframes numGlow{from{filter:drop-shadow(0 0 2px rgba(251,191,36,.15))}to{filter:drop-shadow(0 0 18px rgba(251,191,36,.55))}}
+@keyframes goldFlow{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes chartScan{from{background-position:0 -120%}to{background-position:0 220%}}
+@keyframes liveRing{0%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@keyframes fabPulse{0%,100%{box-shadow:0 8px 24px -10px #000,0 0 0 0 rgba(251,191,36,.0)}50%{box-shadow:0 8px 24px -10px #000,0 0 0 7px rgba(251,191,36,.12)}}
+
+.view.act > *{animation:riseIn .62s cubic-bezier(.2,.8,.3,1) backwards}
+.view.act > *:nth-child(2){animation-delay:.05s}
+.view.act > *:nth-child(3){animation-delay:.1s}
+.view.act > *:nth-child(4){animation-delay:.15s}
+.view.act > *:nth-child(5){animation-delay:.2s}
+.view.act > *:nth-child(6){animation-delay:.25s}
+.view.act > *:nth-child(7){animation-delay:.3s}
+.view.act > *:nth-child(n+8){animation-delay:.35s}
+
+.view.act .phd:after{animation:lineGrow .85s .08s cubic-bezier(.2,.8,.3,1) backwards}
+.pnum{-webkit-text-stroke-color:rgba(251,191,36,.9);animation:numGlow 3.8s ease-in-out infinite alternate}
+#s1 .pmet-n,.pmet-n{background:linear-gradient(100deg,#b87908 0%,#fbbf24 22%,#fff3c4 42%,#fbbf24 62%,#c47c06 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:goldFlow 7s linear infinite}
+h1 em{background-size:220% 100%;animation:goldFlow 8s linear infinite}
+.brand:before{animation:numGlow 3.6s ease-in-out infinite alternate}
+.chart{position:relative;isolation:isolate}
+.chart:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background:linear-gradient(180deg,transparent 0%,rgba(251,191,36,.03) 46%,rgba(251,191,36,.22) 50%,rgba(251,191,36,.03) 54%,transparent 100%);
+  background-size:100% 220%;animation:chartScan 8.5s linear infinite}
+.box,.card,.c4,.ark,.ty,.v{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.box:hover,.card:hover,.c4:hover,.ark:hover,.ty:hover,.v:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.55);box-shadow:0 26px 54px -30px rgba(0,0,0,.95),0 0 30px rgba(56,189,248,.10)}
+.chart svg [data-bar]{transition:filter .18s ease}
+.chart svg [data-bar]:hover{filter:brightness(1.35)}
+.ticker .live i{position:relative;animation:liveRing 2.2s ease-out infinite}
+.fab{animation:fabPulse 4s ease-in-out infinite}
+.pager a{transition:transform .2s ease,color .2s ease}
+.pager a:hover{transform:translateX(2px);color:#ffe6a8}
+.ni a{transition:color .18s,background .18s,box-shadow .18s}
+@media(prefers-reduced-motion:reduce){
+  .view.act > *, .phd:after, .pnum, .pmet-n, h1 em, .brand:before, .chart:after, .live i, .fab{animation:none!important}
+}
 .view{scroll-margin-top:58px}
 .navsel{display:none;background:rgba(8,16,26,.9);color:#e6eef8;border:1px solid rgba(251,191,36,.45);border-radius:8px;padding:8px 10px;font:800 11px/1.2 inherit;letter-spacing:.02em;outline:none}
 @media(max-width:720px){
