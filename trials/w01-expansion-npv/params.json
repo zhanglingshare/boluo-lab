@@ -1,0 +1,82 @@
+{
+  "case": "博罗某中型制造企业1000万元扩产（演示算例）",
+  "data_grade": "D",
+  "note": "所有参数均为假设，用于跑通流程，不对应任何真实企业或真实项目。",
+  "capex_wan": 1000,
+  "horizon_years": 5,
+  "tax_rate": 0.25,
+  "depreciation_years": 10,
+  "ramp": [
+    0.6,
+    0.85,
+    1.0,
+    1.0,
+    0.95
+  ],
+  "params": {
+    "k": {
+      "dist": "tri",
+      "low": 1.2,
+      "mode": 2.4,
+      "high": 3.8,
+      "grade": "D",
+      "meaning": "每1元新增资本开支对应的年化新增营收上限（营收/投资比）"
+    },
+    "m": {
+      "dist": "tri",
+      "low": 0.14,
+      "mode": 0.2,
+      "high": 0.26,
+      "grade": "D",
+      "meaning": "新增营收的边际贡献利润率"
+    },
+    "U": {
+      "dist": "tri",
+      "low": 0.5,
+      "mode": 0.72,
+      "high": 0.92,
+      "grade": "D",
+      "meaning": "达产后稳态产能利用率"
+    },
+    "delta": {
+      "dist": "tri",
+      "low": 0.0,
+      "mode": 0.03,
+      "high": 0.08,
+      "grade": "D",
+      "meaning": "年价格侵蚀率（同行降价/客户压价）"
+    },
+    "f": {
+      "dist": "tri",
+      "low": 0.04,
+      "mode": 0.07,
+      "high": 0.11,
+      "grade": "D",
+      "meaning": "年增量固定费用占投资额比例"
+    },
+    "wc": {
+      "dist": "tri",
+      "low": 0.15,
+      "mode": 0.25,
+      "high": 0.35,
+      "grade": "D",
+      "meaning": "营运资金（应收/存货）占营收比例"
+    },
+    "r": {
+      "dist": "tri",
+      "low": 0.06,
+      "mode": 0.08,
+      "high": 0.12,
+      "grade": "D",
+      "meaning": "折现率（资金机会成本）"
+    },
+    "resid": {
+      "dist": "tri",
+      "low": 0.2,
+      "mode": 0.4,
+      "high": 0.6,
+      "grade": "D",
+      "meaning": "第5年末设备残值占投资额比例"
+    }
+  }
+}

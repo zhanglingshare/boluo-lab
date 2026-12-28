@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>博罗决策风洞 · 试跑 W-01</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1600px;height:1000px;overflow:hidden;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 520px at 50% -8%, #2a3342 0%, #141922 42%, #0a0d13 100%);color:#e8edf5}
+  .stage{position:relative;width:1600px;height:1000px;padding:38px 54px 30px;}
+  .spot{position:absolute;inset:0;background:radial-gradient(620px 260px at 50% 0%, rgba(120,170,255,.18), transparent 70%);pointer-events:none}
+  .kicker{font-size:20px;letter-spacing:3px;color:#9fb3cc;display:flex;gap:14px;align-items:center}
+  .grade{font-size:15px;letter-spacing:1px;background:rgba(251,191,36,.14);color:#fbbf24;border:1px solid rgba(251,191,36,.45);padding:3px 10px;border-radius:999px}
+  h1{font-size:52px;font-weight:900;letter-spacing:1px;margin-top:12px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.45),0 0 26px rgba(120,180,255,.25)}
+  h1 em{font-style:normal;color:#fbbf24}
+  .kpis{display:flex;gap:22px;margin-top:22px;align-items:flex-end}
+  .kpi{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);
+    border-radius:18px;padding:16px 26px 14px;min-width:250px;box-shadow:0 17px 40px rgba(0,0,0,.35)}
+  .kpi.main{border-color:rgba(251,191,36,.55);background:linear-gradient(160deg,rgba(251,191,36,.14),rgba(251,191,36,.03))}
+  .num{font-size:74px;font-weight:900;line-height:1;color:#fbbf24;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+  .kpi:not(.main) .num{font-size:58px;color:#fff}
+  .num.red{color:#ff5b5b}.num.amber{color:#fbbf24}
+  .lbl{font-size:19px;color:#aebccf;margin-top:8px;letter-spacing:1px}
+  .charts{display:flex;gap:24px;margin-top:20px}
+  .panel{background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.10);
+    border-radius:18px;padding:10px 8px 4px;box-shadow:0 20px 44px rgba(0,0,0,.38)}
+  #hist{width:790px;height:340px}
+  #tornado{width:660px;height:340px}
+  .redteam{margin-top:20px;background:rgba(255,91,91,.07);border:1px solid rgba(255,91,91,.32);border-left:6px solid #ff5b5b;
+    border-radius:14px;padding:11px 20px;font-size:16.5px;line-height:1.5;color:#f1d9d9;max-height:212px;overflow:hidden}
+  .audit{margin-top:4px;color:#fbbf24;font-size:14.5px;letter-spacing:.3px}
+  .redteam b{color:#ff8d8d;letter-spacing:1px}
+  .foot{position:absolute;left:54px;right:54px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#7f90a6}
+  .stamp{background:#d9342b;color:#fff;font-weight:800;font-size:19px;letter-spacing:2px;padding:7px 18px;border-radius:10px;box-shadow:0 6px 20px rgba(217,52,43,.45)}
+</style></head><body>
+<div class="stage">
+  <div class="spot"></div>
+  <div class="kicker"><span>博罗决策风洞 · 试跑任务卡 W-01</span><span class="grade">D 级演示算例 · 非真实企业数据</span></div>
+  <h1>1000 万扩产线：<em>三成</em>情形能赚，先别急着签</h1>
+  <div class="kpis">
+    <div class="kpi main"><div class="num" id="k1">29.4%</div><div class="lbl">5 年 NPV &gt; 0 的概率（2 万条路径）</div></div>
+    <div class="kpi"><div class="num red" id="k2">-132 万</div><div class="lbl">NPV 中位（P10 / P90：-402 / +197 万）</div></div>
+    <div class="kpi"><div class="num amber" id="k3">5.8%</div><div class="lbl">不含期末残值时 P(NPV&gt;0)</div></div>
+  </div>
+  <div class="charts">
+    <div class="panel"><div id="hist"></div></div>
+    <div class="panel"><div id="tornado"></div></div>
+  </div>
+  <div class="redteam"><b>红队意见（方舟免费链）：</b><span id="rt">①三条：  <br>1）k、爬坡、U口径重叠：若k是达产口径，再乘爬坡和U会低估收入；若k是实际口径，则重复折扣，NPV对k最敏感，结论偏负。  <br>2）营运资金只按营收比例做年流出、期末不回收，直接导致5年累计现金流全负，NPV被系统性压低。  <br>3）残值Tri(0.20,0.40,0.60)对5年专用产线偏乐观，且未扣处置税费；不含残值仅5.8%，结论明显被残值上偏。<br>②替代解释：最可能错在现金流口径而非经营本身——NWC不回、残值高估，造成“经营亏损靠残值翻盘”。<br>③最该补：同类产线第5年真实二手处置价/处置费率。</span><div class="audit">豆包 G5 核对：第 2 条不成立——模型已把第 5 年末营运资金计入回收（tail = WC₅ + 残值）；第 1、3 条成立，回写为参数口径说明与残值处置税待补。</div></div>
+  <div class="foot"><span>本机 Python 蒙特卡洛 · 种子 20261229 · results sha16 0b45bc943e9e1ce3 · 参数全部 D 级假设 · 模拟不是预测</span><span class="stamp">凌哥决策模拟推演</span></div>
+</div>
+<script src="./assets/echarts.min.js"></script>
+<script>
+const D = {"hist": {"centers": [-810.4, -768.6, -726.8, -685.0, -643.3, -601.5, -559.7, -518.0, -476.2, -434.4, -392.6, -350.9, -309.1, -267.3, -225.5, -183.8, -142.0, -100.2, -58.4, -16.7, 25.1, 66.9, 108.6, 150.4, 192.2, 234.0, 275.7, 317.5, 359.3, 401.1, 442.8, 484.6, 526.4, 568.2, 609.9, 651.7, 693.5, 735.2, 777.0, 818.8, 860.6, 902.3, 944.1, 985.9, 1027.7, 1069.4, 1111.2, 1153.0], "counts": [1, 4, 18, 46, 60, 117, 197, 323, 436, 597, 800, 1013, 1170, 1290, 1451, 1397, 1481, 1336, 1345, 1143, 1033, 929, 770, 676, 550, 439, 367, 259, 188, 157, 118, 102, 59, 42, 23, 18, 19, 11, 6, 7, 0, 0, 0, 1, 0, 0, 0, 1]}, "tornado": [{"name": "k", "low": 1.2, "high": 3.8, "p_low": 0.0, "p_high": 0.8942, "delta_pp": 89.4}, {"name": "m", "low": 0.14, "high": 0.26, "p_low": 0.0124, "p_high": 0.6796, "delta_pp": 66.7}, {"name": "U", "low": 0.5, "high": 0.92, "p_low": 0.0237, "p_high": 0.6272, "delta_pp": 60.4}, {"name": "resid", "low": 0.2, "high": 0.6, "p_low": 0.1414, "p_high": 0.498, "delta_pp": 35.7}, {"name": "r", "low": 0.06, "high": 0.12, "p_low": 0.4656, "p_high": 0.1259, "delta_pp": -34.0}, {"name": "f", "low": 0.04, "high": 0.11, "p_low": 0.442, "p_high": 0.1659, "delta_pp": -27.6}, {"name": "delta", "low": 0.0, "high": 0.08, "p_low": 0.3881, "p_high": 0.1955, "delta_pp": -19.3}], "corr": {"k": 0.695, "m": 0.431, "U": 0.383, "delta": -0.099, "f": -0.185, "wc": -0.065, "r": -0.198, "resid": 0.235}, "p": 0.2941, "p0": 0.0575, "p50": -132.3, "p10": -401.7, "p90": 197.3};
+const fmt = v => (v>0?'+':'') + v + ' 万';
+document.getElementById('k1').textContent = (D.p*100).toFixed(1)+'%';
+document.getElementById('k2').textContent = D.p50 + ' 万';
+document.getElementById('k3').textContent = (D.p0*100).toFixed(1)+'%';
+const hist = echarts.init(document.getElementById('hist'));
+hist.setOption({
+  backgroundColor:'transparent',
+  title:{text:'5 年 NPV 分布（万元）',left:14,top:8,textStyle:{color:'#cfdcee',fontSize:19,fontWeight:700}},
+  grid:{left:52,right:20,top:56,bottom:36},
+  tooltip:{trigger:'axis',formatter: p=> 'NPV '+p[0].axisValue+' 万<br>路径数：'+p[0].data},
+  xAxis:{type:'category',data:D.hist.centers.map(c=>Math.round(c)),axisLabel:{color:'#8ea2ba',interval:4},axisLine:{lineStyle:{color:'#3b4657'}}},
+  yAxis:{type:'value',axisLabel:{color:'#8ea2ba'},splitLine:{lineStyle:{color:'rgba(255,255,255,.07)'}}},
+  series:[{type:'bar',data:D.hist.counts,barWidth:'78%',
+    itemStyle:{borderRadius:[3,3,0,0],color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#fbbf24'},{offset:1,color:'rgba(251,191,36,.25)'}])},
+    markLine:{silent:true,symbol:'none',lineStyle:{color:'#ff5b5b',width:2,type:'dashed'},label:{color:'#ff8d8d',formatter:'0 线',position:'insideEndTop'},data:[{xAxis: (()=>{const i=D.hist.centers.findIndex(c=>c>=0);return i<0?D.hist.centers.length-1:Math.max(0,i-1);})()}]}}]
+});
+const names = {k:'营收/投资比 k',m:'边际贡献率 m',U:'产能利用率 U',delta:'价格侵蚀 δ',f:'固定费用 f',r:'折现率 r',resid:'期末残值'};
+const T = D.tornado.map(t=>({name:names[t.name]||t.name, low:t.p_low*100, high:t.p_high*100, d:t.delta_pp}));
+const base = T.map(t=>Math.min(t.low,t.high));
+const diff = T.map(t=>Math.abs(t.high-t.low));
+const tor = echarts.init(document.getElementById('tornado'));
+tor.setOption({
+  backgroundColor:'transparent',
+  title:{text:'哪个假设最能翻盘？P(NPV>0) 单参数极值',left:14,top:8,textStyle:{color:'#cfdcee',fontSize:19,fontWeight:700}},
+  grid:{left:118,right:58,top:58,bottom:36},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>{const i=p[0].dataIndex;return T[i].name+'<br>低值：'+T[i].low.toFixed(1)+'%　高值：'+T[i].high.toFixed(1)+'%'} },
+  xAxis:{type:'value',min:0,max:100,axisLabel:{color:'#8ea2ba',formatter:'{value}%'},splitLine:{lineStyle:{color:'rgba(255,255,255,.07)'}}},
+  yAxis:{type:'category',inverse:true,data:T.map(t=>t.name),axisLabel:{color:'#cfdcee',fontSize:16},axisLine:{lineStyle:{color:'#3b4657'}}},
+  series:[
+    {type:'bar',stack:'t',data:base,itemStyle:{color:'transparent'},silent:true},
+    {type:'bar',stack:'t',data:diff.map((d,i)=>({value:d,itemStyle:{color:T[i].high>=T[i].low?'#fbbf24':'#38bdf8',borderRadius:6}})),barWidth:22,
+      label:{show:true,position:'right',color:'#dfe9f7',fontSize:15,formatter:p=>'+'+ (p.value).toFixed(1) +'pp'}}
+  ]
+});
+</script>
+<script>
+window.__CARD_READY__ = true;
+</script>
+</body></html>

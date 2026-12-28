@@ -1,0 +1,36 @@
+{
+ "run_id": "W-01-20261229-041313",
+ "python": "3.14.7",
+ "numpy": "2.5.5",
+ "results_sha256_16": "0b45bc943e9e1ce3",
+ "seed": 20261229,
+ "n_paths": 20000,
+ "script": "model.py",
+ "script_sha256_16": "a6ccef9bb3d741b2",
+ "resolved_at": "2026-12-29T04:13:13+08:00",
+ "gates": {
+  "G0_派活": "pass (01_任务卡.md)",
+  "G1_输入": "pass (params.json 全部D级假设)",
+  "G2_参数冻结": "pass (seed 20261229, N=20000)",
+  "G3_计算": "pass (results.json)",
+  "G4_出图": "pass (visual.html + card.png)",
+  "G5_验收": "pass (红队已回，豆包已核对：红队第2条与代码不符——模型第5年末已回收营运资金；第1、3条成立待回写)"
+ },
+ "redteam": {
+  "model": "deepseek-v4-pro-ga-260813",
+  "free": true,
+  "usage": {
+   "completion_tokens": 3043,
+   "prompt_tokens": 513,
+   "total_tokens": 3556,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2855
+   }
+  },
+  "ok": true
+ },
+ "note": "演示算例：全部参数为 D 级假设，不对应任何真实企业"
+}

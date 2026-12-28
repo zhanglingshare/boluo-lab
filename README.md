@@ -5,3 +5,7 @@
 - 单文件 `index.html`，无后端，无外部依赖（仅字体走 CDN）。
 - 模型：seed 7 · N 2000 · 五路投资 · 2030 目标 1600 亿。
 - 数据口径：A 统计公报 / B 部门提供 / C 模型输出 / D 待核实。
+
+## 试跑任务（Decision Windtunnel Trials）
+
+- [试跑列表](trials/) · [W-01：1000 万元扩产线 5 年 NPV 蒙特卡洛（D 级演示算例）](trials/w01-expansion-npv/visual.html)
